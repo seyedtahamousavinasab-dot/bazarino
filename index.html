@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>بازارینو | بازار آنلاین ایران</title>
+<style>
+:root{--red:#ef233c;--bg:#101010;--panel:#1b1b1b;--text:#fff;--muted:#aaa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+header{background:#151515;border-bottom:1px solid #333;position:sticky;top:0;z-index:5}
+.top{max-width:1200px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:bold;color:var(--red);white-space:nowrap}
+.logo span{color:white}
+.search{display:flex;flex:1;min-width:190px;gap:6px}
+input,select,textarea{background:#101010;border:1px solid #393939;color:white;border-radius:9px;padding:11px;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
+.btn{border:0;background:var(--red);color:white;padding:10px 16px;border-radius:9px;font-weight:bold}
+.btn:hover{filter:brightness(1.13)}
+.btn.secondary{background:#303030}
+.wrap{max-width:1200px;margin:auto;padding:20px 16px}
+.hero{background:linear-gradient(120deg,#31070e,#191919 65%);border:1px solid #532027;border-radius:18px;padding:25px;margin-bottom:22px}
+.hero h1{font-size:clamp(23px,4vw,36px);margin:0 0 8px}
+.hero p{color:#ddd;margin:0 0 15px}
+.hero strong{color:#ff6475}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:25px 0 12px}
+.section-title h2{font-size:20px;margin:0}
+.categories{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.category{background:var(--panel);border:1px solid #303030;border-radius:12px;padding:13px 8px;text-align:center;cursor:pointer;min-width:0}
+.category:hover,.category.active{border-color:var(--red);background:#291519}
+.cat-icon{font-size:27px}
+.cat-name{font-weight:bold;font-size:13px}
+.brand{font-size:10px;color:#ff7785;display:block;margin-top:3px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.filters select{width:auto;min-width:140px}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.product{background:var(--panel);border:1px solid #303030;border-radius:13px;overflow:hidden}
+.product img{width:100%;height:145px;object-fit:cover;background:#292929;display:block}
+.product-info{padding:12px}
+.product h3{font-size:14px;margin:0 0 5px}
+.product p{font-size:12px;color:var(--muted);margin:3px 0}
+.price{font-weight:bold;color:#ff586b;font-size:15px;margin-top:8px}
+.tag{display:inline-block;background:#302024;color:#ff8995;padding:2px 7px;border-radius:6px;font-size:10px}
+.empty{padding:25px;text-align:center;color:#bbb;grid-column:1/-1}
+.panel{background:var(--panel);border:1px solid #333;border-radius:14px;padding:18px;margin-top:24px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field label{display:block;font-size:13px;margin-bottom:5px}
+.field.full{grid-column:1/-1}
+.notice{color:#aaa;font-size:12px}
+footer{text-align:center;border-top:1px solid #333;margin-top:35px;padding:22px;color:#999;font-size:12px}
+#toast{position:fixed;bottom:20px;right:50%;transform:translateX(50%);background:#262626;border:1px solid var(--red);border-radius:10px;padding:10px 18px;display:none;z-index:20;max-width:90%;text-align:center}
+@media(max-width:850px){.categories{grid-template-columns:repeat(4,minmax(0,1fr))}.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:550px){.categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.product img{height:120px}.top{gap:9px}.logo{font-size:24px}.hero{padding:18px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.filters select{flex:1;min-width:0}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <a class="logo" href="#">بازار<span>ینو</span></a>
+  <div class="search">
+   <input id="search" placeholder="نام کالا، برند یا دسته‌بندی..." aria-label="جست‌وجوی کالا">
+   <button class="btn" onclick="renderProducts()">جست‌وجو</button>
+  </div>
+  <button class="btn secondary" onclick="document.getElementById('new-ad').scrollIntoView({behavior:'smooth'})">＋ ثبت آگهی</button>
+ </div>
+</header>
+
+<main class="wrap">
+ <section class="hero">
+  <h1>به <strong>بازارینو</strong> خوش آمدید!</h1>
+  <p>بازار خرید و فروش آنلاین؛ از کالای نو تا دست‌دوم.</p>
+  <button class="btn" onclick="document.getElementById('new-ad').scrollIntoView({behavior:'smooth'})">همین حالا آگهی ثبت کن</button>
+ </section>
+
+ <div class="section-title"><h2>دسته‌بندی کالاها</h2></div>
+ <section class="categories" id="categories"></section>
+
+ <div class="section-title"><h2 id="products-heading">جدیدترین کالاها</h2><span class="notice" id="count"></span></div>
+ <div class="filters">
+  <select id="condition" onchange="renderProducts()">
+   <option value="">همه وضعیت‌ها</option>
+   <option value="نو">نو</option>
+   <option value="دست‌دوم">دست‌دوم</option>
+  </select>
+  <select id="sort" onchange="renderProducts()">
+   <option value="new">جدیدترین</option>
+   <option value="cheap">ارزان‌ترین</option>
+   <option value="expensive">گران‌ترین</option>
+  </select>
+ </div>
+ <section class="products" id="products"></section>
+
+ <section class="panel" id="new-ad">
+  <div class="section-title"><h2>🔴 ثبت آگهی رایگان</h2></div>
+  <p class="notice">اطلاعات کالا را وارد کن. آگهی در همین مرورگر ذخیره می‌شود.</p>
+  <form id="ad-form">
+   <div class="form-grid">
+    <div class="field">
+     <label for="ad-name">نام کالا *</label>
+     <input id="ad-name" maxlength="100" required placeholder="مثلاً گوشی سامسونگ">
+    </div>
+    <div class="field">
+     <label for="ad-price">قیمت به تومان *</label>
+     <input id="ad-price" type="number" min="0" max="999999999999" required placeholder="مثلاً 8500000">
+    </div>
+    <div class="field">
+     <label for="ad-category">دسته‌بندی *</label>
+     <select id="ad-category" required></select>
+    </div>
+    <div class="field">
+     <label for="ad-condition">وضعیت کالا *</label>
+     <select id="ad-condition" required><option>نو</option><option>دست‌دوم</option></select>
+    </div>
+    <div class="field full">
+     <label for="ad-description">توضیحات *</label>
+     <textarea id="ad-description" rows="3" maxlength="1000" required placeholder="توضیحات کالا، رنگ، مدل و وضعیت آن..."></textarea>
+    </div>
+    <div class="field full">
+     <label for="ad-image">عکس کالا (اختیاری، حداکثر 1 مگابایت)</label>
+     <input id="ad-image" type="file" accept="image/jpeg,image/png,image/webp">
+    </div>
+    <div class="field full">
+     <button class="btn" type="submit">ثبت آگهی</button>
+     <p class="notice" id="form-message" role="status"></p>
+    </div>
+   </div>
+  </form>
+ </section>
+</main>
+<footer>
+ <div class="logo">بازار<span>ینو</span></div>
+ <p>بازارینو؛ یک بازار آنلاین برای همه ایرانیان</p>
+ <p>نسخه آزمایشی — امکانات خرید اینترنتی و پرداخت هنوز فعال نیست.</p>
+</footer>
+<div id="toast" role="status"></div>
+
+<script>
+const categories=[
+ ["همه کالاها","🛍️","بازارینو"],
+ ["موبایل و تبلت","📱","Samsung • Apple • Xiaomi"],
+ ["کامپیوتر و لپ‌تاپ","💻","Asus • Lenovo • HP"],
+ ["لوازم خانگی","🏠","LG • Bosch • Samsung"],
+ ["تلویزیون و صوتی","📺","Sony • LG • JBL"],
+ ["پوشاک و کفش","👟","Nike • Adidas • Puma"],
+ ["آرایشی و بهداشتی","🧴","Nivea • Maybelline"],
+ ["خودرو و موتورسیکلت","🚗","ایران‌خودرو • سایپا"],
+ ["قطعات خودرو","⚙️","Bosch • Valeo"],
+ ["خانه و آشپزخانه","🍽️","Tefal • Philips"],
+ ["مبلمان و دکور","🛋️","ایکیا • تولید ایرانی"],
+ ["ورزش و سفر","⚽","Adidas • Nike"],
+ ["کتاب و لوازم‌التحریر","📚","فابرکاستل • پاپکو"],
+ ["اسباب‌بازی","🧸","Lego • Mattel"],
+ ["ابزار و تجهیزات","🛠️","Bosch • Makita"],
+ ["کالای دیجیتال","🎧","Anker • JBL"],
+ ["ساعت و زیورآلات","⌚","Casio • Citizen"],
+ ["مواد غذایی","🍯","محصولات ایرانی"],
+ ["کشاورزی و دامداری","🌱","ابزار و تجهیزات"],
+ ["املاک","🏘️","خرید • فروش • اجاره"],
+ ["خدمات","🧰","خدمات تخصصی"],
+ ["سایر کالاها","📦","کالاهای متنوع"]
+];
+const sampleProducts=[
+ {id:"s1",name:"گوشی سامسونگ Galaxy",price:12500000,category:"موبایل و تبلت",condition:"نو",description:"نمونه نمایشی کالا",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"},
+ {id:"s2",name:"لپ‌تاپ مناسب کار و درس",price:18500000,category:"کامپیوتر و لپ‌تاپ",condition:"دست‌دوم",description:"نمونه نمایشی کالا",image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"},
+ {id:"s3",name:"هدفون بی‌سیم",price:950000,category:"کالای دیجیتال",condition:"نو",description:"نمونه نمایشی کالا",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"},
+ {id:"s4",name:"کفش ورزشی",price:1450000,category:"پوشاک و کفش",condition:"نو",description:"نمونه نمایشی کالا",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"},
+ {id:"s5",name:"ساعت مچی",price:780000,category:"ساعت و زیورآلات",condition:"دست‌دوم",description:"نمونه نمایشی کالا",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"},
+ {id:"s6",name:"صندلی و وسایل خانه",price:2300000,category:"مبلمان و دکور",condition:"دست‌دوم",description:"نمونه نمایشی کالا",image:"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=500"}
+];
+let selectedCategory="همه کالاها";
+let userProducts=[];
+const $=id=>document.getElementById(id);
+function money(n){return Number(n).toLocaleString("fa-IR")+" تومان"}
+function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2800)}
+function loadAds(){
+ try{const a=JSON.parse(localStorage.getItem("bazarino_ads")||"[]");return Array.isArray(a)?a:[]}
+ catch(e){return []}
+}
+function saveAds(ads){localStorage.setItem("bazarino_ads",JSON.stringify(ads))}
+function renderCategories(){
+ $("categories").innerHTML=categories.map(([name,icon,brand])=>`
+ <button class="category ${selectedCategory===name?"active":""}" data-category="${name}" type="button">
+ <div class="cat-icon">${icon}</div><div class="cat-name">${name}</div><span class="brand">${brand}</span>
+ </button>`).join("");
+ $("ad-category").innerHTML='<option value="">انتخاب دسته‌بندی</option>'+
+ categories.filter(c=>c[0]!=="همه کالاها").map(c=>`<option>${c[0]}</option>`).join("");
+ $("categories").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+ selectedCategory=b.dataset.category;renderCategories();renderProducts();
+ $("products-heading").textContent=selectedCategory==="همه کالاها"?"جدیدترین کالاها":selectedCategory;
+ $("products").scrollIntoView({behavior:"smooth",block:"start"});
+ }));
+}
+function renderProducts(){
+ const q=$("search").value.trim().toLocaleLowerCase("fa");
+ let ads=loadAds().map(a=>({...a,userAd:true}));
+ let list=[...ads,...sampleProducts];
+ if(selectedCategory!=="همه کالاها")list=list.filter(p=>p.category===selectedCategory);
+ if(q)list=list.filter(p=>(p.name+" "+p.category+" "+p.description).toLocaleLowerCase("fa").includes(q));
+ if($("condition").value)list=list.filter(p=>p.condition===$("condition").value);
+ if($("sort").value==="cheap")list.sort((a,b)=>a.price-b.price);
+ if($("sort").value==="expensive")list.sort((a,b)=>b.price-a.price);
+ $("count").textContent=list.length.toLocaleString("fa-IR")+" کالا";
+ $("products").innerHTML=list.length?list.map(p=>`
+ <article class="product">
+ ${p.image?`<img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">`:""}
+ <div class="product-info">
+ <span class="tag">${p.condition||"نو"}</span>
+ <h3>${escapeHTML(p.name)}</h3>
+ <p>${escapeHTML(p.category)}</p>
+ <p>${escapeHTML(p.description||"")}</p>
+ <div class="price">${money(p.price)}</div>
+ ${p.userAd?'<button class="btn secondary" style="margin-top:9px;width:100%" onclick="deleteAd(\\''+p.id+'\\')">حذف آگهی من</button>':""}
+ </div></article>`).join(""):'<div class="empty">کالایی پیدا نشد. دسته‌بندی یا عبارت جست‌وجو را تغییر بده.</div>';
+}
+function escapeHTML(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function deleteAd(id){
+ if(!confirm("آگهی از همین مرورگر حذف شود؟"))return;
+ saveAds(loadAds().filter(a=>a.id!==id));renderProducts();toast("آگهی حذف شد.");
+}
+$("search").addEventListener("input",renderProducts);
+$("ad-form").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const msg=$("form-message");msg.textContent="";
+ const file=$("ad-image").files[0];
+ if(file&&file.size>1024*1024){msg.textContent="عکس باید حداکثر ۱ مگابایت باشد.";return}
+ let image="";
+ if(file){
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){msg.textContent="فقط عکس JPG، PNG یا WebP مجاز است.";return}
+  try{image=await new Promise((resolve,reject)=>{
+   const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);
+  })}catch(err){msg.textContent="خواندن عکس ناموفق بود.";return}
+ }
+ const ad={
+  id:"ad-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),
+  name:$("ad-name").value.trim(),
+  price:Number($("ad-price").value),
+  category:$("ad-category").value,
+  condition:$("ad-condition").value,
+  description:$("ad-description").value.trim(),
+  image,createdAt:new Date().toISOString()
+ };
+ if(!ad.name||!ad.category||!ad.description||!Number.isFinite(ad.price)||ad.price<0){msg.textContent="اطلاعات را بررسی کن.";return}
+ try{
+  const ads=loadAds();ads.unshift(ad);saveAds(ads);
+  e.target.reset();msg.textContent="آگهی ذخیره شد و در فهرست همین مرورگر نمایش داده می‌شود.";
+  selectedCategory="همه کالاها";renderCategories();renderProducts();$("products").scrollIntoView({behavior:"smooth"});
+ }catch(err){msg.textContent="فضای ذخیره‌سازی کافی نیست. حجم عکس را کمتر کن."}
+});
+renderCategories();
+renderProducts();
+</script>
+</body>
+</html>
