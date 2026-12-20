@@ -538,6 +538,110 @@ renderCategories();
 renderBrands();
 renderProducts();
 </script>
+
+<!-- فرم ثبت آگهی بازارینو -->
+<section id="new-ad" dir="rtl" style="background:#171717;color:white;padding:22px;border-radius:16px;max-width:650px;margin:25px auto;font-family:Arial,sans-serif;border:1px solid #e53935">
+  <h2 style="color:#ff3838;text-align:center">ثبت آگهی جدید در بازارینو</h2>
+  <p style="text-align:center;color:#ccc">کالای خود را معرفی کنید</p>
+
+  <form id="bazarino-ad-form">
+    <label for="ad-name">نام کالا</label>
+    <input id="ad-name" required placeholder="مثلاً گوشی سامسونگ"
+      style="display:block;box-sizing:border-box;width:100%;padding:12px;margin:8px 0 16px;border-radius:8px">
+
+    <label for="ad-price">قیمت (تومان)</label>
+    <input id="ad-price" type="number" min="0" required placeholder="مثلاً 5000000"
+      style="display:block;box-sizing:border-box;width:100%;padding:12px;margin:8px 0 16px;border-radius:8px">
+
+    <label for="ad-category">دسته‌بندی</label>
+    <select id="ad-category" required
+      style="display:block;box-sizing:border-box;width:100%;padding:12px;margin:8px 0 16px;border-radius:8px">
+      <option value="">انتخاب دسته‌بندی</option>
+      <option>موبایل و تبلت</option>
+      <option>کامپیوتر و لپ‌تاپ</option>
+      <option>لوازم خانگی</option>
+      <option>پوشاک و کفش</option>
+      <option>خودرو و موتورسیکلت</option>
+      <option>خانه و آشپزخانه</option>
+      <option>ورزش و سرگرمی</option>
+      <option>سایر کالاها</option>
+    </select>
+
+    <label for="ad-description">توضیحات کالا</label>
+    <textarea id="ad-description" rows="4" required placeholder="وضعیت کالا و توضیحات..."
+      style="display:block;box-sizing:border-box;width:100%;padding:12px;margin:8px 0 16px;border-radius:8px"></textarea>
+
+    <label for="ad-image">عکس کالا (اختیاری)</label>
+    <input id="ad-image" type="file" accept="image/*"
+      style="display:block;width:100%;padding:12px;margin:8px 0 16px">
+
+    <button type="submit"
+      style="width:100%;padding:14px;background:#e53935;color:white;border:0;border-radius:8px;font-size:17px;font-weight:bold;cursor:pointer">
+      ثبت آگهی
+    </button>
+    <p id="ad-message" role="status" style="text-align:center"></p>
+  </form>
+</section>
+
+<script>
+(function () {
+  const form = document.getElementById("bazarino-ad-form");
+  if (!form) return;
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const ad = {
+      name: document.getElementById("ad-name").value.trim(),
+      price: Number(document.getElementById("ad-price").value),
+      category: document.getElementById("ad-category").value,
+      description: document.getElementById("ad-description").value.trim(),
+      createdAt: new Date().toISOString()
+    };
+
+    const fileInput = document.getElementById("ad-image");
+    const file = fileInput.files[0];
+    const message = document.getElementById("ad-message");
+
+    if (file && file.size > 2 * 1024 * 1024) {
+      message.textContent = "حجم عکس باید کمتر از ۲ مگابایت باشد.";
+      return;
+    }
+
+    try {
+      const ads = JSON.parse(localStorage.getItem("bazarino_ads") || "[]");
+      ads.push(ad);
+      localStorage.setItem("bazarino_ads", JSON.stringify(ads));
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function () {
+          ad.image = reader.result;
+          try {
+            const savedAds = JSON.parse(localStorage.getItem("bazarino_ads") || "[]");
+            savedAds[savedAds.length - 1].image = reader.result;
+            localStorage.setItem("bazarino_ads", JSON.stringify(savedAds));
+            message.textContent = "آگهی و عکس در همین مرورگر ذخیره شد.";
+            form.reset();
+          } catch (error) {
+            message.textContent = "آگهی ذخیره شد، اما ذخیره عکس ممکن نشد.";
+          }
+        };
+        reader.onerror = function () {
+          message.textContent = "آگهی ذخیره شد، اما خواندن عکس ناموفق بود.";
+        };
+        reader.readAsDataURL(file);
+      } else {
+        message.textContent = "آگهی در همین مرورگر ذخیره شد.";
+        form.reset();
+      }
+    } catch (error) {
+      message.textContent = "فضای ذخیره‌سازی مرورگر کافی نیست.";
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
 
