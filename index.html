@@ -3,344 +3,426 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111111">
-<meta name="description" content="بازارینو؛ بازار آنلاین خرید و فروش کالاهای نو و دست دوم">
-<title>بازارینو | بازار آنلاین خرید و فروش</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بازارینو | بازار خرید و فروش</title>
+<meta name="description" content="بازارینو؛ بازار آنلاین خرید و فروش کالا و محصولات">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{
- --bg:#f5f5f7;--card:#fff;--text:#202020;--muted:#777;
- --red:#e52232;--dark:#111;--line:#e8e8ec;
-}
+:root{--red:#ed2337;--black:#151515;--dark:#202020;--white:#fff;--bg:#f5f5f7;--muted:#777}
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);
-color:var(--text);line-height:1.9}
-button,input,select,textarea{font:inherit}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:#222}
+button,input,textarea,select{font-family:inherit}
 button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-.top{background:#101010;color:white;text-align:center;padding:7px;font-size:12px}
-header{background:#171717;color:white;position:sticky;top:0;z-index:5;
- box-shadow:0 3px 14px #0002}
-.head{max-width:1250px;margin:auto;padding:13px 18px;display:flex;
- align-items:center;gap:20px;flex-wrap:wrap}
-.logo{font-size:27px;font-weight:bold;white-space:nowrap}
+a{text-decoration:none;color:inherit}
+header{background:var(--black);color:white;position:sticky;top:0;z-index:10;box-shadow:0 3px 15px #0002}
+.top{max-width:1200px;margin:auto;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:bold;color:white}
 .logo span{color:var(--red)}
-.search{flex:1;min-width:190px;display:flex;background:white;border-radius:10px;overflow:hidden}
-.search input{border:0;outline:0;padding:12px;width:100%;color:#222}
-.search button{background:var(--red);color:white;border:0;padding:0 18px}
-.head-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:bold}
-.btn-red{background:var(--red);color:white}
-.btn-light{background:#fff;color:#222}
-.btn-dark{background:#222;color:white}
-main{max-width:1250px;margin:auto;padding:20px 16px}
-.hero{background:linear-gradient(115deg,#171717,#343434 65%,#8c101b);
- color:white;border-radius:17px;padding:27px;display:grid;grid-template-columns:1.5fr 1fr;
- gap:18px;align-items:center;overflow:hidden}
-.hero h1{font-size:clamp(24px,4vw,39px);line-height:1.6;margin:0}
-.hero p{color:#eee}
-.hero-art{font-size:100px;text-align:center}
-.pills{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
-.pill{background:white;border:1px solid var(--line);border-radius:30px;
- padding:7px 14px;color:#444;font-size:13px}
-.pill.active,.pill:hover{background:var(--red);color:white;border-color:var(--red)}
-.section-title{display:flex;justify-content:space-between;align-items:center;
- gap:10px;flex-wrap:wrap;margin:26px 0 12px}
+.actions{display:flex;gap:8px;align-items:center}
+.btn{border:0;border-radius:9px;padding:11px 15px;font-weight:bold}
+.red{background:var(--red);color:white}
+.light{background:white;color:#222}
+.outline{border:1px solid #ddd;background:white;color:#333}
+.hero{background:linear-gradient(125deg,#181818,#363636);color:white;padding:36px 16px}
+.hero-inner{max-width:1100px;margin:auto}
+.hero h1{font-size:clamp(25px,5vw,40px);margin:0 0 12px}
+.hero p{color:#ddd;line-height:2;margin:0 0 20px}
+.search{display:flex;gap:8px;max-width:750px}
+.search input{flex:1;min-width:0;padding:15px;border:0;border-radius:9px;font-size:15px}
+.wrap{max-width:1200px;margin:auto;padding:20px 15px}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
 .section-title h2{font-size:21px;margin:0}
-.muted{color:var(--muted);font-size:13px}
-.categories{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
-.cat{background:white;border:1px solid var(--line);border-radius:12px;padding:13px 6px;
- text-align:center;transition:.15s}
-.cat:hover{border-color:var(--red);transform:translateY(-2px)}
-.cat .emoji{font-size:28px;display:block}
-.cat strong{font-size:13px}
-.cat small{display:block;color:#888;font-size:10px;margin-top:3px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.toolbar select{padding:10px;border:1px solid var(--line);border-radius:9px;background:white}
-.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.product{background:var(--card);border:1px solid var(--line);border-radius:13px;
- overflow:hidden;position:relative;min-width:0}
-.product img{width:100%;height:175px;object-fit:cover;background:#eee;display:block}
-.product-body{padding:12px}
-.product h3{font-size:14px;margin:0 0 7px}
-.price{font-size:17px;font-weight:bold;color:var(--red)}
-.product-meta{font-size:11px;color:#888;margin:6px 0}
-.product-actions{display:flex;gap:7px;margin-top:10px}
-.product-actions button{flex:1;font-size:12px;padding:8px 4px}
-.heart{position:absolute;top:8px;left:8px;border:0;border-radius:50%;
- width:35px;height:35px;background:white;font-size:18px}
-.tag{display:inline-block;background:#fff0f1;color:#c51626;padding:2px 7px;
- border-radius:5px;font-size:10px;margin-bottom:5px}
-.empty{grid-column:1/-1;background:white;border-radius:12px;padding:30px;text-align:center}
-.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:22px}
+.categories{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.cat{background:white;border-radius:13px;padding:16px 5px;text-align:center;border:1px solid #eee;cursor:pointer;transition:.2s}
+.cat:hover,.cat.active{border-color:var(--red);transform:translateY(-2px)}
+.cat .emoji{font-size:29px;display:block;margin-bottom:9px}
+.cat b{font-size:13px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+.filters input,.filters select{padding:11px;border:1px solid #ddd;border-radius:9px;background:white;min-width:0}
+.filters input{flex:1;min-width:140px}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.card{background:white;border:1px solid #eee;border-radius:13px;overflow:hidden;min-width:0}
+.product-img{height:170px;background:#eee;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#999;font-size:44px}
+.product-img img{width:100%;height:100%;object-fit:cover}
+.product-body{padding:13px}
+.product-body h3{font-size:15px;line-height:1.8;margin:0 0 8px;overflow-wrap:anywhere}
+.desc{font-size:12px;color:#777;line-height:1.9;min-height:20px;overflow-wrap:anywhere}
+.price{font-weight:bold;color:var(--red);font-size:16px;margin:12px 0}
+.meta{font-size:11px;color:#888;display:flex;justify-content:space-between;gap:5px}
+.tag{display:inline-block;background:#fff0f1;color:#d51c30;border-radius:5px;padding:5px 7px;font-size:11px;margin-bottom:8px}
+.empty{grid-column:1/-1;text-align:center;background:white;border-radius:12px;padding:35px;color:#777;line-height:2}
+.notice{padding:12px;border-radius:9px;margin:10px 0;line-height:1.9;font-size:13px;display:none}
+.notice.show{display:block}
+.notice.error{background:#ffe9e9;color:#9e1625}
+.notice.success{background:#e5f8e9;color:#166534}
+.panel{background:white;border:1px solid #eee;border-radius:13px;padding:18px;margin:20px 0}
+.panel h2{font-size:19px;margin-top:0}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.field{display:flex;flex-direction:column;gap:5px}
+.field{display:flex;flex-direction:column;gap:7px}
 .field label{font-size:13px;font-weight:bold}
-.field input,.field select,.field textarea{width:100%;padding:11px;
- border:1px solid #ddd;border-radius:8px;background:#fff;color:#222}
+.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;background:white}
 .field textarea{min-height:90px;resize:vertical}
 .full{grid-column:1/-1}
-.notice{background:#fff7e6;border:1px solid #f1d8a5;border-radius:9px;
- padding:12px;font-size:12px;color:#664b18}
-.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.benefit{background:white;border-radius:12px;padding:15px;text-align:center}
-.benefit b{display:block}
-footer{background:#171717;color:white;margin-top:35px;padding:28px 16px}
-.foot{max-width:1250px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px}
-footer p,footer a{color:#ccc;font-size:13px}
-footer h3{font-size:15px}
-.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:20;
- align-items:center;justify-content:center;padding:15px}
-.overlay.show{display:flex}
-.modal{background:white;color:#222;width:min(540px,100%);max-height:90vh;
- overflow:auto;border-radius:15px;padding:20px}
-.modal-head{display:flex;justify-content:space-between;align-items:center}
-.close{border:0;background:#eee;border-radius:7px;padding:5px 12px}
-.cart-row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #eee;
- padding:12px 0;align-items:center}
-.cart-row button{border:0;background:#fee;color:#b11;border-radius:6px}
-.cart-total{font-size:19px;font-weight:bold;margin:15px 0}
-.hidden{display:none!important}
-footer .footer-note{border-top:1px solid #444;margin-top:18px;padding-top:12px}
-@media(max-width:850px){
- .products{grid-template-columns:repeat(3,minmax(0,1fr))}
- .categories{grid-template-columns:repeat(4,minmax(0,1fr))}
- .hero{grid-template-columns:1fr}.hero-art{display:none}
-}
-@media(max-width:560px){
- .head{gap:10px;padding:10px}
- .logo{font-size:23px}
- .head-actions{width:100%}.head-actions .btn{flex:1;padding:8px 5px}
- main{padding:12px}
- .hero{padding:20px}
- .categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
- .cat{padding:9px 3px}.cat .emoji{font-size:24px}
- .cat strong{font-size:11px}
- .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .product img{height:135px}.product-body{padding:9px}
- .product h3{font-size:12px}.price{font-size:14px}
- .form-grid,.benefits,.foot{grid-template-columns:1fr}
- .section-title h2{font-size:18px}
-}
+.small{font-size:12px;color:#777;line-height:1.9}
+footer{background:#171717;color:#ddd;margin-top:30px;padding:28px 15px;text-align:center;line-height:2}
+footer strong{color:var(--red)}
+[hidden]{display:none!important}
+@media(max-width:850px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.categories{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:550px){.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-img{height:135px}.product-body{padding:10px}.top{padding:12px}.logo{font-size:23px}.btn{padding:10px;font-size:12px}.hero{padding:27px 14px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.categories{gap:8px}.cat{padding:12px 3px}.cat b{font-size:11px}.wrap{padding:17px 10px}}
 </style>
 </head>
 <body>
-<div class="top">🔴 بازارینو؛ خرید و فروش آسان کالاهای نو و دست‌دوم</div>
+
 <header>
- <div class="head">
-  <a class="logo" href="#" onclick="goHome();return false">بازار<span>ینو</span></a>
-  <div class="search">
-   <input id="search" placeholder="نام کالا، برند یا دسته‌بندی..." aria-label="جست‌وجوی کالا">
-   <button onclick="renderProducts()">جست‌وجو</button>
+  <div class="top">
+    <a class="logo" href="#" aria-label="بازارینو">بازار<span>ینو</span></a>
+    <div class="actions">
+      <button class="btn light" onclick="scrollToSection('account')">ورود / ثبت‌نام</button>
+      <button class="btn red" onclick="scrollToSection('new-listing')">＋ ثبت آگهی</button>
+    </div>
   </div>
-  <div class="head-actions">
-   <button class="btn btn-light" onclick="showFavorites()">♥ علاقه‌مندی‌ها</button>
-   <button class="btn btn-light" onclick="openCart()">🛒 سبد <span id="cartCount">۰</span></button>
-   <button class="btn btn-red" onclick="document.getElementById('listing').scrollIntoView({behavior:'smooth'})">＋ ثبت آگهی</button>
-  </div>
- </div>
 </header>
 
-<main id="home">
- <section class="hero">
-  <div>
-   <span class="tag">بازار آنلاین شما</span>
-   <h1>هر چیزی که می‌خواهی،<br>در بازارینو پیدا کن!</h1>
-   <p>کالاها را پیدا کن، قیمت‌ها را مقایسه کن و آگهی خودت را ثبت کن.</p>
-   <button class="btn btn-red" onclick="document.getElementById('productsTitle').scrollIntoView({behavior:'smooth'})">دیدن کالاها ←</button>
-   <button class="btn btn-light" onclick="document.getElementById('listing').scrollIntoView({behavior:'smooth'})">فروش کالا</button>
+<section class="hero">
+  <div class="hero-inner">
+    <h1>هر چیزی، یک بازارینو فاصله دارد!</h1>
+    <p>خرید و فروش آسان؛ از فروشگاه‌های معتبر تا آگهی‌های مردم سراسر ایران.</p>
+    <div class="search">
+      <input id="searchInput" type="search" placeholder="نام محصول یا کالا را جست‌وجو کن...">
+      <button class="btn red" onclick="renderProducts()">جست‌وجو</button>
+    </div>
   </div>
-  <div class="hero-art" aria-hidden="true">🛍️</div>
- </section>
+</section>
 
- <div class="section-title"><h2>دسته‌بندی کالاها</h2><span class="muted">انتخاب دسته موردنظر</span></div>
- <div class="categories" id="categories"></div>
+<main class="wrap">
+  <section>
+    <div class="section-title"><h2>دسته‌بندی کالاها</h2></div>
+    <div class="categories" id="categories">
+      <div class="cat active" data-category="همه" onclick="chooseCategory('همه',this)"><span class="emoji">🛍️</span><b>همه کالاها</b></div>
+      <div class="cat" data-category="موبایل و دیجیتال" onclick="chooseCategory('موبایل و دیجیتال',this)"><span class="emoji">📱</span><b>موبایل و دیجیتال</b></div>
+      <div class="cat" data-category="خانه و آشپزخانه" onclick="chooseCategory('خانه و آشپزخانه',this)"><span class="emoji">🏠</span><b>خانه و آشپزخانه</b></div>
+      <div class="cat" data-category="مد و پوشاک" onclick="chooseCategory('مد و پوشاک',this)"><span class="emoji">👕</span><b>مد و پوشاک</b></div>
+      <div class="cat" data-category="زیبایی و سلامت" onclick="chooseCategory('زیبایی و سلامت',this)"><span class="emoji">🧴</span><b>زیبایی و سلامت</b></div>
+      <div class="cat" data-category="سوپرمارکت و مواد غذایی" onclick="chooseCategory('سوپرمارکت و مواد غذایی',this)"><span class="emoji">🥫</span><b>مواد غذایی</b></div>
+      <div class="cat" data-category="ابزار و صنعت" onclick="chooseCategory('ابزار و صنعت',this)"><span class="emoji">🛠️</span><b>ابزار و صنعت</b></div>
+      <div class="cat" data-category="ورزش و سفر" onclick="chooseCategory('ورزش و سفر',this)"><span class="emoji">⚽</span><b>ورزش و سفر</b></div>
+      <div class="cat" data-category="کتاب و لوازم تحریر" onclick="chooseCategory('کتاب و لوازم تحریر',this)"><span class="emoji">📚</span><b>کتاب و تحریر</b></div>
+      <div class="cat" data-category="اسباب‌بازی" onclick="chooseCategory('اسباب‌بازی',this)"><span class="emoji">🧸</span><b>اسباب‌بازی</b></div>
+      <div class="cat" data-category="خودرو و لوازم" onclick="chooseCategory('خودرو و لوازم',this)"><span class="emoji">🚗</span><b>خودرو و لوازم</b></div>
+      <div class="cat" data-category="سایر" onclick="chooseCategory('سایر',this)"><span class="emoji">📦</span><b>سایر کالاها</b></div>
+    </div>
+  </section>
 
- <div class="section-title" id="productsTitle">
-  <div><h2>کالاهای بازارینو</h2><span class="muted" id="resultCount"></span></div>
-  <div class="toolbar">
-   <select id="condition" onchange="renderProducts()">
-    <option value="">همه وضعیت‌ها</option><option value="نو">نو</option><option value="دست‌دوم">دست‌دوم</option>
-   </select>
-   <select id="sort" onchange="renderProducts()">
-    <option value="new">جدیدترین</option><option value="cheap">ارزان‌ترین</option><option value="expensive">گران‌ترین</option>
-   </select>
-  </div>
- </div>
- <div class="pills" id="categoryPills"></div>
- <section class="products" id="products"></section>
+  <section style="margin-top:30px">
+    <div class="section-title">
+      <h2>جدیدترین آگهی‌ها</h2>
+      <span class="small" id="resultCount"></span>
+    </div>
+    <div class="filters">
+      <input id="cityFilter" placeholder="فیلتر شهر، مثلاً گناوه">
+      <select id="sortFilter" aria-label="مرتب‌سازی">
+        <option value="new">جدیدترین</option>
+        <option value="cheap">ارزان‌ترین</option>
+        <option value="expensive">گران‌ترین</option>
+      </select>
+      <button class="btn outline" onclick="resetFilters()">پاک‌کردن فیلترها</button>
+    </div>
+    <div id="message" class="notice"></div>
+    <div class="products" id="products">
+      <div class="empty">در حال دریافت آگهی‌ها...</div>
+    </div>
+  </section>
 
- <section class="panel" id="listing">
-  <div class="section-title" style="margin-top:0"><h2>＋ ثبت آگهی رایگان</h2><span class="muted">کالای خودت را معرفی کن</span></div>
-  <div class="notice">این نسخه آزمایشی است. آگهی‌ها فعلاً فقط در همین مرورگر ذخیره می‌شوند و برای همه کاربران نمایش داده نمی‌شوند.</div>
-  <form id="listingForm" class="form-grid" style="margin-top:15px">
-   <div class="field"><label for="itemName">نام کالا *</label><input id="itemName" required maxlength="90" placeholder="مثلاً گوشی سامسونگ"></div>
-   <div class="field"><label for="itemPrice">قیمت به تومان *</label><input id="itemPrice" type="number" min="0" required placeholder="مثلاً ۱۵۰۰۰۰۰"></div>
-   <div class="field"><label for="itemCategory">دسته‌بندی *</label><select id="itemCategory" required></select></div>
-   <div class="field"><label for="itemCondition">وضعیت کالا</label><select id="itemCondition"><option>نو</option><option>دست‌دوم</option></select></div>
-   <div class="field full"><label for="itemImage">آدرس اینترنتی تصویر (اختیاری)</label><input id="itemImage" type="url" placeholder="https://example.com/image.jpg"></div>
-   <div class="field full"><label for="itemDescription">توضیحات کالا *</label><textarea id="itemDescription" required maxlength="1000" placeholder="مشخصات، وضعیت و توضیحات کالا..."></textarea></div>
-   <div class="full"><button class="btn btn-red" type="submit">ثبت آگهی آزمایشی</button></div>
-  </form>
- </section>
+  <section class="panel" id="account">
+    <h2>ورود یا ساخت حساب کاربری</h2>
+    <p class="small">برای ثبت آگهی باید حساب کاربری داشته باشی. از ایمیل معتبر استفاده کن.</p>
+    <div id="accountMessage" class="notice"></div>
+    <form id="authForm">
+      <div class="form-grid">
+        <div class="field full">
+          <label for="email">ایمیل</label>
+          <input id="email" type="email" required autocomplete="email" placeholder="name@example.com">
+        </div>
+        <div class="field full">
+          <label for="password">رمز عبور</label>
+          <input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="حداقل ۶ نویسه">
+        </div>
+        <div class="full" style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn red" type="submit" id="loginButton">ورود</button>
+          <button class="btn outline" type="button" id="signupButton">ساخت حساب</button>
+          <button class="btn outline" type="button" id="logoutButton" hidden>خروج از حساب</button>
+        </div>
+      </div>
+    </form>
+    <p id="userStatus" class="small">وارد حساب نشده‌ای.</p>
+  </section>
 
- <div class="section-title"><h2>چرا بازارینو؟</h2></div>
- <section class="benefits">
-  <div class="benefit">🔎<b>جست‌وجوی آسان</b><span class="muted">کالای دلخواهت را پیدا کن</span></div>
-  <div class="benefit">🏷️<b>دسته‌بندی متنوع</b><span class="muted">کالاها در گروه‌های مختلف</span></div>
-  <div class="benefit">🛍️<b>خرید و فروش ساده</b><span class="muted">آگهی آزمایشی ثبت کن</span></div>
- </section>
+  <section class="panel" id="new-listing">
+    <h2>ثبت آگهی جدید</h2>
+    <p class="small">ابتدا وارد حساب کاربری شو. آگهی‌ها پس از ثبت در پایگاه داده ذخیره می‌شوند.</p>
+    <div id="listingMessage" class="notice"></div>
+    <form id="listingForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="title">عنوان کالا *</label>
+          <input id="title" maxlength="100" required placeholder="مثلاً گوشی سامسونگ">
+        </div>
+        <div class="field">
+          <label for="price">قیمت به تومان *</label>
+          <input id="price" type="number" min="0" step="1" required placeholder="مثلاً 5000000">
+        </div>
+        <div class="field">
+          <label for="category">دسته‌بندی *</label>
+          <select id="category" required>
+            <option value="">انتخاب دسته‌بندی</option>
+            <option>موبایل و دیجیتال</option>
+            <option>خانه و آشپزخانه</option>
+            <option>مد و پوشاک</option>
+            <option>زیبایی و سلامت</option>
+            <option>سوپرمارکت و مواد غذایی</option>
+            <option>ابزار و صنعت</option>
+            <option>ورزش و سفر</option>
+            <option>کتاب و لوازم تحریر</option>
+            <option>اسباب‌بازی</option>
+            <option>خودرو و لوازم</option>
+            <option>سایر</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="city">شهر</label>
+          <input id="city" maxlength="80" placeholder="مثلاً بندر گناوه">
+        </div>
+        <div class="field full">
+          <label for="imageUrl">آدرس عکس کالا (اختیاری)</label>
+          <input id="imageUrl" type="url" placeholder="https://example.com/image.jpg">
+          <span class="small">آدرس عکس باید مستقیم و قابل دسترسی باشد. بارگذاری مستقیم عکس فعلاً فعال نیست.</span>
+        </div>
+        <div class="field full">
+          <label for="description">توضیحات کالا</label>
+          <textarea id="description" maxlength="2000" placeholder="مشخصات و وضعیت کالا را توضیح بده..."></textarea>
+        </div>
+        <div class="full">
+          <button class="btn red" type="submit">ثبت آگهی</button>
+        </div>
+      </div>
+    </form>
+  </section>
 </main>
 
 <footer>
- <div class="foot">
-  <div><div class="logo">بازار<span style="color:#e52232">ینو</span></div>
-   <p>بازارینو؛ بستری برای معرفی و پیدا کردن کالاها. نسخه فعلی نمایشی است و هنوز سامانه معاملات واقعی نیست.</p></div>
-  <div><h3>راهنمای کاربران</h3><a href="#listing">ثبت آگهی</a><br><a href="#productsTitle">مشاهده کالاها</a><br><a href="#rules" onclick="showRules();return false">قوانین استفاده</a></div>
-  <div><h3>پشتیبانی</h3><p>در نسخه آزمایشی، پشتیبانی و حساب کاربری واقعی هنوز راه‌اندازی نشده است.</p></div>
- </div>
- <div class="foot footer-note"><span class="muted">© بازارینو — نسخه آزمایشی</span></div>
+  <div class="logo">بازار<span>ینو</span></div>
+  <p>بازار آنلاین خرید و فروش کالا در سراسر ایران</p>
+  <p class="small">بازارینو در حال توسعه است؛ قبل از پرداخت یا ارسال کالا، اطلاعات فروشنده و محصول را بررسی کن.</p>
+  <p>© بازارینو</p>
 </footer>
 
-<div class="overlay" id="cartModal" role="dialog" aria-modal="true" aria-label="سبد خرید">
- <div class="modal">
-  <div class="modal-head"><h2>🛒 سبد خرید</h2><button class="close" onclick="closeModal('cartModal')">بستن ×</button></div>
-  <div id="cartItems"></div><div class="cart-total" id="cartTotal"></div>
-  <div class="notice">پرداخت واقعی فعال نیست. اطلاعات کارت بانکی وارد نکنید؛ دکمه پایین فقط مرحله آزمایشی را نمایش می‌دهد.</div>
-  <button class="btn btn-red" style="width:100%;margin-top:12px" onclick="demoCheckout()">ادامه به پرداخت آزمایشی</button>
- </div>
-</div>
-
-<div class="overlay" id="infoModal" role="dialog" aria-modal="true">
- <div class="modal">
-  <div class="modal-head"><h2 id="infoTitle">جزئیات</h2><button class="close" onclick="closeModal('infoModal')">بستن ×</button></div>
-  <div id="infoBody"></div>
- </div>
-</div>
-
 <script>
-const categories=[
- {n:"همه کالاها",e:"🛍️",b:"همه برندها"},
- {n:"موبایل",e:"📱",b:"سامسونگ، اپل، شیائومی"},
- {n:"لپ‌تاپ و کامپیوتر",e:"💻",b:"ایسوس، لنوو، اچ‌پی"},
- {n:"لوازم جانبی دیجیتال",e:"🎧",b:"لاجیتک، انکر، ریزر"},
- {n:"تلویزیون و صوتی",e:"📺",b:"ال‌جی، سامسونگ، سونی"},
- {n:"لوازم خانگی",e:"🧺",b:"بوش، اسنوا، دوو"},
- {n:"مد و پوشاک",e:"👕",b:"نایک، آدیداس، پوما"},
- {n:"کفش و کتانی",e:"👟",b:"نایک، آدیداس، نیوبالانس"},
- {n:"ساعت و اکسسوری",e:"⌚",b:"کاسیو، سیکو، شیائومی"},
- {n:"زیبایی و سلامت",e:"🧴",b:"لورآل، نیوآ، فیلیپس"},
- {n:"خانه و آشپزخانه",e:"🏠",b:"ایکیا، تفال، پارس‌خزر"},
- {n:"مبلمان و دکوراسیون",e:"🛋️",b:"ایکیا، نیلپر، برندهای ایرانی"},
- {n:"ابزار و تجهیزات",e:"🧰",b:"بوش، ماکیتا، رونیکس"},
- {n:"ورزش و سفر",e:"🏕️",b:"آدیداس، کچوا، نایکی"},
- {n:"کتاب و لوازم‌التحریر",e:"📚",b:"فابرکاستل، پاپکو"},
- {n:"اسباب‌بازی و کودک",e:"🧸",b:"لگو، فیشرپرایس"},
- {n:"خودرو و موتورسیکلت",e:"🚗",b:"ایران‌خودرو، سایپا، هوندا"},
- {n:"قطعات خودرو",e:"⚙️",b:"بوش، والئو، ایساکو"},
- {n:"مواد غذایی",e:"🍯",b:"محصولات محلی و بسته‌بندی"},
- {n:"هنر و صنایع‌دستی",e:"🎨",b:"هنرمندان و سازندگان ایرانی"},
- {n:"سایر کالاها",e:"📦",b:"برندهای متنوع"}
+/* تنظیمات اتصال سوپابیس */
+const SUPABASE_URL = "https://xvjotsdanxvgcsxdizfd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_0OTeOJ9Lq8c_BrGD1FUz6g_Rb29fq8N";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let allProducts = [];
+let selectedCategory = "همه";
+let currentUser = null;
+
+const demoProducts = [
+  {id:"demo1",title:"نمونه گوشی هوشمند",price:8500000,category:"موبایل و دیجیتال",city:"تهران",description:"نمونه نمایشی؛ آگهی واقعی نیست.",image_url:"",created_at:"2026-01-03"},
+  {id:"demo2",title:"نمونه وسایل خانه",price:1200000,category:"خانه و آشپزخانه",city:"گناوه",description:"نمونه نمایشی برای نمایش طراحی سایت.",image_url:"",created_at:"2026-01-02"},
+  {id:"demo3",title:"نمونه پوشاک",price:450000,category:"مد و پوشاک",city:"بوشهر",description:"برای دیدن ظاهر کارت محصولات.",image_url:"",created_at:"2026-01-01"}
 ];
-let selectedCategory="همه کالاها";
-let favorites=JSON.parse(localStorage.getItem("bz_favs")||"[]");
-let cart=JSON.parse(localStorage.getItem("bz_cart")||"[]");
-let ads=JSON.parse(localStorage.getItem("bz_ads")||"[]");
-const samples=[
- {id:"s1",name:"گوشی سامسونگ سری A",price:12500000,category:"موبایل",condition:"نو",description:"نمونه محصول آزمایشی؛ مشخصات واقعی را هنگام فروش بررسی کنید.",brand:"Samsung",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80"},
- {id:"s2",name:"لپ‌تاپ مناسب کار و درس",price:28500000,category:"لپ‌تاپ و کامپیوتر",condition:"دست‌دوم",description:"نمونه محصول نمایشی؛ قیمت و موجودی واقعی تأیید نشده است.",brand:"Lenovo",image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=80"},
- {id:"s3",name:"هدفون بی‌سیم",price:1750000,category:"لوازم جانبی دیجیتال",condition:"نو",description:"نمونه محصول آزمایشی.",brand:"Anker",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80"},
- {id:"s4",name:"کفش ورزشی",price:2300000,category:"کفش و کتانی",condition:"نو",description:"نمونه محصول آزمایشی.",brand:"Nike",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80"},
- {id:"s5",name:"ساعت مچی",price:950000,category:"ساعت و اکسسوری",condition:"نو",description:"نمونه محصول آزمایشی.",brand:"Casio",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80"},
- {id:"s6",name:"صندلی و دکور خانه",price:3200000,category:"مبلمان و دکوراسیون",condition:"دست‌دوم",description:"نمونه محصول آزمایشی.",brand:"Home",image:"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80"},
- {id:"s7",name:"دوربین عکاسی",price:18900000,category:"لوازم جانبی دیجیتال",condition:"دست‌دوم",description:"نمونه محصول آزمایشی.",brand:"Camera",image:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80"},
- {id:"s8",name:"لوازم آشپزخانه",price:1400000,category:"خانه و آشپزخانه",condition:"نو",description:"نمونه محصول آزمایشی.",brand:"Kitchen",image:"https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=700&q=80"}
-];
-const money=n=>Number(n).toLocaleString("fa-IR")+" تومان";
-const allProducts=()=>[...ads,...samples];
-function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function buildCategories(){
- document.getElementById("categories").innerHTML=categories.slice(1).map(c=>
- `<button class="cat" onclick="chooseCategory('${safe(c.n)}')"><span class="emoji">${c.e}</span><strong>${safe(c.n)}</strong><small>${safe(c.b)}</small></button>`).join("");
- document.getElementById("categoryPills").innerHTML=categories.map(c=>
- `<button class="pill ${c.n===selectedCategory?"active":""}" onclick="chooseCategory('${safe(c.n)}')">${c.e} ${safe(c.n)}</button>`).join("");
- document.getElementById("itemCategory").innerHTML=categories.slice(1).map(c=>`<option>${safe(c.n)}</option>`).join("");
+
+function showMessage(id,text,type="success"){
+  const el=document.getElementById(id);
+  el.textContent=text;
+  el.className="notice show "+(type==="error"?"error":"success");
 }
-function chooseCategory(c){selectedCategory=c;buildCategories();renderProducts();document.getElementById("productsTitle").scrollIntoView({behavior:"smooth"})}
+function hideMessage(id){
+  const el=document.getElementById(id);
+  el.textContent="";
+  el.className="notice";
+}
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({behavior:"smooth",block:"start"});
+}
+function formatPrice(price){
+  const n=Number(price);
+  if(!Number.isFinite(n)) return "قیمت توافقی";
+  return n.toLocaleString("fa-IR")+" تومان";
+}
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+function chooseCategory(category,element){
+  selectedCategory=category;
+  document.querySelectorAll(".cat").forEach(el=>el.classList.remove("active"));
+  if(element) element.classList.add("active");
+  renderProducts();
+}
+function resetFilters(){
+  document.getElementById("searchInput").value="";
+  document.getElementById("cityFilter").value="";
+  document.getElementById("sortFilter").value="new";
+  chooseCategory("همه",document.querySelector('.cat[data-category="همه"]'));
+}
 function renderProducts(){
- const q=document.getElementById("search").value.trim().toLowerCase();
- const cond=document.getElementById("condition").value;
- let list=allProducts().filter(p=>(selectedCategory==="همه کالاها"||p.category===selectedCategory)&&(!cond||p.condition===cond)&&(!q||[p.name,p.category,p.brand,p.description].join(" ").toLowerCase().includes(q)));
- const sort=document.getElementById("sort").value;
- if(sort==="cheap")list.sort((a,b)=>a.price-b.price);
- if(sort==="expensive")list.sort((a,b)=>b.price-a.price);
- document.getElementById("resultCount").textContent="("+list.length.toLocaleString("fa-IR")+" کالا)";
- document.getElementById("products").innerHTML=list.length?list.map(p=>`
- <article class="product">
- <button class="heart" aria-label="علاقه‌مندی" onclick="toggleFav('${safe(p.id)}')">${favorites.includes(p.id)?"❤️":"♡"}</button>
- <img src="${safe(p.image||"")}" alt="${safe(p.name)}" loading="lazy" onerror="this.style.display='none'">
- <div class="product-body"><span class="tag">${safe(p.condition)}</span>
- <h3>${safe(p.name)}</h3><div class="price">${money(p.price)}</div>
- <div class="product-meta">${safe(p.category)}</div>
- <div class="product-actions">
- <button class="btn btn-dark" onclick="details('${safe(p.id)}')">جزئیات</button>
- <button class="btn btn-red" onclick="addCart('${safe(p.id)}')">افزودن 🛒</button>
- </div></div></article>`).join(""):`<div class="empty">کالایی پیدا نشد. دسته‌بندی دیگری را امتحان کن.</div>`;
+  const query=document.getElementById("searchInput").value.trim().toLowerCase();
+  const city=document.getElementById("cityFilter").value.trim().toLowerCase();
+  const sort=document.getElementById("sortFilter").value;
+  let items=allProducts.filter(p=>{
+    const text=[p.title,p.description,p.category,p.city].join(" ").toLowerCase();
+    return (!query||text.includes(query)) &&
+      (!city||String(p.city||"").toLowerCase().includes(city)) &&
+      (selectedCategory==="همه"||p.category===selectedCategory);
+  });
+  if(sort==="cheap") items.sort((a,b)=>Number(a.price)-Number(b.price));
+  else if(sort==="expensive") items.sort((a,b)=>Number(b.price)-Number(a.price));
+  else items.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+
+  document.getElementById("resultCount").textContent=items.length+" آگهی";
+  const container=document.getElementById("products");
+  if(!items.length){
+    container.innerHTML='<div class="empty">آگهی‌ای پیدا نشد.<br>می‌توانی فیلترها را پاک کنی یا آگهی جدید ثبت کنی.</div>';
+    return;
+  }
+  container.innerHTML=items.map(p=>{
+    const img=String(p.image_url||"");
+    const safeImage=/^https?:\/\/\S+$/i.test(img)?escapeHTML(img):"";
+    return `<article class="card">
+      <div class="product-img">${safeImage?`<img src="${safeImage}" alt="${escapeHTML(p.title)}" loading="lazy" onerror="this.remove()">`:"🛍️"}</div>
+      <div class="product-body">
+        <span class="tag">${escapeHTML(p.category||"سایر")}</span>
+        <h3>${escapeHTML(p.title)}</h3>
+        <div class="desc">${escapeHTML(p.description||"بدون توضیحات")}</div>
+        <div class="price">${formatPrice(p.price)}</div>
+        <div class="meta"><span>📍 ${escapeHTML(p.city||"شهر نامشخص")}</span><span>بازارینو</span></div>
+      </div>
+    </article>`;
+  }).join("");
 }
-function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem("bz_favs",JSON.stringify(favorites));renderProducts()}
-function showFavorites(){
- const list=allProducts().filter(p=>favorites.includes(p.id));
- document.getElementById("infoTitle").textContent="♥ علاقه‌مندی‌ها";
- document.getElementById("infoBody").innerHTML=list.length?list.map(p=>`<div class="cart-row"><span>${safe(p.name)}<br>${money(p.price)}</span><button onclick="toggleFav('${safe(p.id)}');showFavorites()">حذف</button></div>`).join(""):"هنوز کالایی به علاقه‌مندی‌ها اضافه نکرده‌ای.";
- document.getElementById("infoModal").classList.add("show");
+async function loadProducts(){
+  const {data,error}=await db.from("listings")
+    .select("id,title,description,price,category,city,image_url,created_at")
+    .order("created_at",{ascending:false})
+    .limit(100);
+  if(error){
+    allProducts=demoProducts;
+    renderProducts();
+    showMessage("message","دریافت آگهی‌ها از پایگاه داده موفق نبود. آگهی‌های نمایشی نشان داده می‌شوند. اگر خطا ادامه داشت، تنظیمات جدول و دسترسی‌ها را بررسی کن.","error");
+    console.error("خطای دریافت آگهی‌ها:",error.message);
+    return;
+  }
+  hideMessage("message");
+  allProducts=data||[];
+  renderProducts();
 }
-function details(id){
- const p=allProducts().find(x=>x.id===id);if(!p)return;
- document.getElementById("infoTitle").textContent=p.name;
- document.getElementById("infoBody").innerHTML=`${p.image?`<img src="${safe(p.image)}" alt="" style="width:100%;max-height:220px;object-fit:contain">`:""}<p><b>قیمت:</b> ${money(p.price)}</p><p><b>دسته:</b> ${safe(p.category)}</p><p><b>وضعیت:</b> ${safe(p.condition)}</p><p>${safe(p.description)}</p><button class="btn btn-red" onclick="addCart('${safe(p.id)}');closeModal('infoModal')">افزودن به سبد</button>`;
- document.getElementById("infoModal").classList.add("show");
+function updateAccountUI(user){
+  currentUser=user;
+  document.getElementById("userStatus").textContent=user
+    ? "وارد شده‌ای: "+user.email
+    : "وارد حساب نشده‌ای.";
+  document.getElementById("logoutButton").hidden=!user;
+  document.getElementById("loginButton").hidden=!!user;
+  document.getElementById("signupButton").hidden=!!user;
 }
-function addCart(id){if(!allProducts().some(p=>p.id===id))return;cart.push(id);saveCart();alert("کالا به سبد آزمایشی اضافه شد.")}
-function saveCart(){localStorage.setItem("bz_cart",JSON.stringify(cart));document.getElementById("cartCount").textContent=cart.length.toLocaleString("fa-IR")}
-function openCart(){
- const list=cart.map(id=>allProducts().find(p=>p.id===id)).filter(Boolean);
- document.getElementById("cartItems").innerHTML=list.length?list.map((p,i)=>`<div class="cart-row"><span>${safe(p.name)}<br><b>${money(p.price)}</b></span><button onclick="removeCart(${i})">حذف</button></div>`).join(""):"سبد خرید خالی است.";
- document.getElementById("cartTotal").textContent="مجموع: "+money(list.reduce((s,p)=>s+p.price,0));
- document.getElementById("cartModal").classList.add("show");
+async function signIn(){
+  hideMessage("accountMessage");
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+  if(error){
+    showMessage("accountMessage","ورود ناموفق بود: "+error.message,"error");
+    return;
+  }
+  updateAccountUI(data.user);
+  showMessage("accountMessage","با موفقیت وارد شدی.");
 }
-function removeCart(i){cart.splice(i,1);saveCart();openCart()}
-function demoCheckout(){
- closeModal("cartModal");
- document.getElementById("infoTitle").textContent="پرداخت آزمایشی";
- document.getElementById("infoBody").innerHTML="<p>این نسخه به درگاه بانکی متصل نیست و سفارش واقعی ثبت نمی‌کند.</p><p>برای فعال کردن پرداخت باید سامانهٔ پشتیبان امن، مدیریت سفارش‌ها و اتصال رسمی به درگاه پرداخت راه‌اندازی شود.</p>";
- document.getElementById("infoModal").classList.add("show");
+async function signUp(){
+  hideMessage("accountMessage");
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+  const {data,error}=await db.auth.signUp({email,password});
+  if(error){
+    showMessage("accountMessage","ساخت حساب ناموفق بود: "+error.message,"error");
+    return;
+  }
+  if(data.session){
+    updateAccountUI(data.user);
+    showMessage("accountMessage","حساب ساخته شد و وارد شدی.");
+  }else{
+    showMessage("accountMessage","درخواست ساخت حساب ثبت شد. اگر تأیید ایمیل فعال باشد، صندوق ایمیلت را بررسی کن.");
+  }
 }
-function showRules(){
- document.getElementById("infoTitle").textContent="قوانین بازارینو";
- document.getElementById("infoBody").innerHTML="<p>۱. مشخصات و قیمت کالا باید درست باشد.</p><p>۲. از انتشار اطلاعات خصوصی دیگران خودداری کنید.</p><p>۳. برای خرید واقعی، هویت فروشنده و کالا را بررسی کنید.</p><p>۴. این نسخه آزمایشی است؛ پرداخت و معامله واقعی در آن فعال نیست.</p>";
- document.getElementById("infoModal").classList.add("show");
-}
-function closeModal(id){document.getElementById(id).classList.remove("show")}
-function goHome(){selectedCategory="همه کالاها";document.getElementById("search").value="";buildCategories();renderProducts();window.scrollTo({top:0,behavior:"smooth"})}
-document.getElementById("search").addEventListener("input",renderProducts);
-document.getElementById("listingForm").addEventListener("submit",e=>{
- e.preventDefault();
- const name=document.getElementById("itemName").value.trim();
- const price=Number(document.getElementById("itemPrice").value);
- const category=document.getElementById("itemCategory").value;
- const condition=document.getElementById("itemCondition").value;
- const image=document.getElementById("itemImage").value.trim();
- const description=document.getElementById("itemDescription").value.trim();
- if(!name||!Number.isFinite(price)||price<0||!description){alert("لطفاً اطلاعات معتبر وارد کن.");return}
- ads.unshift({id:"a"+Date.now(),name,price,category,condition,image,description,brand:""});
- try{localStorage.setItem("bz_ads",JSON.stringify(ads))}
- catch(err){ads.shift();alert("فضای ذخیره مرورگر کافی نیست.");return}
- e.target.reset();selectedCategory="همه کالاها";buildCategories();renderProducts();
- alert("آگهی در همین مرورگر ذخیره شد؛ هنوز برای کاربران دیگر قابل مشاهده نیست.");
- document.getElementById("productsTitle").scrollIntoView({behavior:"smooth"});
+document.getElementById("authForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  await signIn();
 });
-document.querySelectorAll(".overlay").forEach(el=>el.addEventListener("click",e=>{if(e.target===el)el.classList.remove("show")}));
-buildCategories();saveCart();renderProducts();
+document.getElementById("signupButton").addEventListener("click",async()=>{
+  if(document.getElementById("email").reportValidity() &&
+     document.getElementById("password").reportValidity()){
+    await signUp();
+  }
+});
+document.getElementById("logoutButton").addEventListener("click",async()=>{
+  const {error}=await db.auth.signOut();
+  if(error){showMessage("accountMessage",error.message,"error");return;}
+  updateAccountUI(null);
+  showMessage("accountMessage","از حساب خارج شدی.");
+});
+document.getElementById("listingForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  hideMessage("listingMessage");
+  if(!currentUser){
+    showMessage("listingMessage","برای ثبت آگهی ابتدا وارد حساب کاربری شو.","error");
+    scrollToSection("account");
+    return;
+  }
+  const title=document.getElementById("title").value.trim();
+  const price=Number(document.getElementById("price").value);
+  const category=document.getElementById("category").value;
+  const city=document.getElementById("city").value.trim();
+  const image_url=document.getElementById("imageUrl").value.trim();
+  const description=document.getElementById("description").value.trim();
+
+  if(!title||!category||!Number.isFinite(price)||price<0){
+    showMessage("listingMessage","عنوان، دسته‌بندی و قیمت معتبر وارد کن.","error");
+    return;
+  }
+  if(image_url && !/^https?:\/\//i.test(image_url)){
+    showMessage("listingMessage","آدرس عکس باید با https:// یا http:// شروع شود.","error");
+    return;
+  }
+  const payload={
+    user_id:currentUser.id,title,price,category,city,image_url,description
+  };
+  const {error}=await db.from("listings").insert(payload);
+  if(error){
+    showMessage("listingMessage","ثبت آگهی ناموفق بود: "+error.message,"error");
+    console.error("خطای ثبت آگهی:",error.message);
+    return;
+  }
+  document.getElementById("listingForm").reset();
+  showMessage("listingMessage","آگهی با موفقیت ثبت شد.");
+  await loadProducts();
+  scrollToSection("products");
+});
+document.getElementById("searchInput").addEventListener("input",renderProducts);
+document.getElementById("cityFilter").addEventListener("input",renderProducts);
+document.getElementById("sortFilter").addEventListener("change",renderProducts);
+
+async function init(){
+  const {data}=await db.auth.getSession();
+  updateAccountUI(data.session?.user||null);
+  db.auth.onAuthStateChange((_event,session)=>{
+    updateAccountUI(session?.user||null);
+  });
+  await loadProducts();
+}
+init();
 </script>
 </body>
 </html>
+
