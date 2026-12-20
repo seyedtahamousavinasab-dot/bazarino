@@ -1,55 +1,485 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بازارینو</title>
-<style>
-body{font-family:Tahoma;background:#f1f5f2;margin:0;color:#222}
-header{background:#087f5b;color:white;padding:22px;text-align:center}
-main{padding:16px;max-width:600px;margin:auto}
-input,button,select{width:100%;box-sizing:border-box;padding:13px;margin:6px 0;border-radius:9px;border:1px solid #ccc;font:inherit}
-button{background:#087f5b;color:white;border:0}
-article{background:white;margin:12px 0;padding:14px;border-radius:12px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>بازارینو | بازار خرید و فروش</title>
+  <style>
+    :root {
+      --bg: #101010;
+      --panel: #191919;
+      --gold: #d6ad55;
+      --gold-light: #f2d58a;
+      --text: #f7f4ed;
+      --muted: #b7b2a7;
+      --line: #33302a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.8;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #101010;
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      min-height: 75px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 23px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--gold);
+      color: #111;
+    }
+    .gold { color: var(--gold); }
+    .search { flex: 1; }
+    .search input {
+      width: 100%;
+      padding: 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: white;
+      outline: none;
+    }
+    .search input:focus { border-color: var(--gold); }
+    .btn {
+      display: inline-block;
+      padding: 10px 15px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: transparent;
+      color: white;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #111;
+      border-color: var(--gold);
+      font-weight: bold;
+    }
+    .hero { padding: 35px 0 25px; }
+    .hero-box {
+      padding: clamp(24px, 5vw, 50px);
+      border: 1px solid #554321;
+      border-radius: 24px;
+      background: radial-gradient(circle at 15% 15%, #3b2e18, #111 65%);
+    }
+    .eyebrow {
+      color: var(--gold);
+      font-weight: bold;
+      font-size: 13px;
+    }
+    h1 {
+      font-size: clamp(27px, 4vw, 43px);
+      line-height: 1.6;
+      margin: 10px 0;
+    }
+    .hero p, .muted { color: var(--muted); }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    section { padding: 22px 0; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .section-head h2 { margin: 0; font-size: 21px; }
+    .section-head p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .category {
+      padding: 15px 7px;
+      text-align: center;
+      border-radius: 15px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+    }
+    .category:hover, .product:hover { border-color: var(--gold); }
+    .emoji { display: block; font-size: 28px; margin-bottom: 5px; }
+    .category strong { display: block; font-size: 13px; }
+    .category small { color: var(--muted); font-size: 11px; }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+    .filter {
+      padding: 7px 14px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      color: var(--muted);
+      background: transparent;
+    }
+    .filter.active {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      background: #332a19;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .product {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel);
+    }
+    .product-art {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1.25 / 1;
+      font-size: 52px;
+      background: radial-gradient(circle, #3a3223, #191919);
+    }
+    .product-info { padding: 12px; }
+    .product-tag {
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: #332a19;
+      color: var(--gold-light);
+      font-size: 11px;
+    }
+    .product h3 { font-size: 14px; }
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 5px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .price {
+      color: var(--gold-light);
+      font-weight: bold;
+      margin-top: 8px;
+    }
+    .mini-btn {
+      padding: 5px 9px;
+      background: transparent;
+      border: 1px solid #574522;
+      border-radius: 8px;
+      color: var(--gold);
+    }
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      margin-top: 10px;
+    }
+    .seller-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 23px;
+      border-radius: 18px;
+      border: 1px solid #514122;
+      background: #211d15;
+    }
+    .seller-banner h2 { margin: 0 0 5px; }
+    .seller-banner p { margin: 0; color: var(--muted); font-size: 13px; }
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 30px;
+      padding: 25px 0 85px;
+      color: var(--muted);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 24px;
+    }
+    footer h3 { color: white; font-size: 14px; }
+    .footer-links { display: grid; gap: 8px; font-size: 12px; }
+    .copyright {
+      border-top: 1px solid var(--line);
+      margin-top: 20px;
+      padding-top: 15px;
+      font-size: 11px;
+    }
+    .mobile-nav { display: none; }
+    .toast {
+      display: none;
+      position: fixed;
+      bottom: 80px;
+      left: 15px;
+      right: 15px;
+      z-index: 50;
+      max-width: 420px;
+      margin: auto;
+      padding: 12px;
+      background: #292217;
+      color: var(--gold-light);
+      border: 1px solid #7d632f;
+      border-radius: 12px;
+      font-size: 13px;
+    }
+    @media (max-width: 850px) {
+      .nav { flex-wrap: wrap; padding: 12px 0; }
+      .search { order: 3; flex-basis: 100%; }
+      .categories { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid > div:first-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 480px) {
+      .container { width: calc(100% - 22px); }
+      .nav { gap: 10px; }
+      .brand { font-size: 19px; }
+      .brand-mark { width: 37px; height: 37px; }
+      .nav .login { display: none; }
+      .btn { padding: 8px 10px; font-size: 12px; }
+      .hero-box { border-radius: 19px; }
+      .categories { gap: 8px; }
+      .category { padding: 12px 4px; }
+      .category strong { font-size: 12px; }
+      .products { gap: 9px; }
+      .product-info { padding: 9px; }
+      .product h3 { font-size: 12px; }
+      .price { font-size: 13px; }
+      .product-art { font-size: 42px; }
+      .seller-banner { align-items: flex-start; flex-direction: column; }
+      .mobile-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        left: 0;
+        z-index: 30;
+        justify-content: space-around;
+        background: #121212;
+        border-top: 1px solid var(--line);
+        padding: 8px 5px;
+      }
+      .mobile-nav a {
+        display: grid;
+        justify-items: center;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .mobile-nav b { font-size: 18px; }
+      .mobile-nav a:first-child { color: var(--gold); }
+    }
+  </style>
 </head>
 <body>
-<header>
-<h1>🛍️ بازارینو</h1>
-<p>بازار خرید و فروش کل ایران</p>
-</header>
-<main>
-<h3>ثبت آگهی رایگان</h3>
-<input id="name" placeholder="نام کالا">
-<input id="price" placeholder="قیمت به تومان">
-<input id="city" placeholder="نام شهر">
-<select id="cat">
-<option>موبایل</option>
-<option>خودرو</option>
-<option>خانه و لوازم</option>
-<option>پوشاک</option>
-<option>املاک</option>
-<option>سایر کالاها</option>
-</select>
-<button onclick="add()">ثبت آگهی</button>
-<h3>آگهی‌های جدید</h3>
-<div id="list"></div>
-</main>
-<script>
-function add(){
-let n=document.getElementById('name').value;
-let p=document.getElementById('price').value;
-let c=document.getElementById('city').value;
-let k=document.getElementById('cat').value;
-if(!n||!p||!c){alert('همه قسمت‌ها را پر کن');return}
-let a=document.createElement('article');
-let h=document.createElement('h3');h.textContent=n;
-let d=document.createElement('p');d.textContent='قیمت: '+p+' تومان';
-let s=document.createElement('p');s.textContent='شهر: '+c+' | '+k;
-a.append(h,d,s);
-document.getElementById('list').prepend(a);
-}
-</script>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">ب</span>
+        <span>بازار<span class="gold">ینو</span></span>
+      </a>
+      <label class="search">
+        <input id="searchInput" type="search" placeholder="نام کالا یا دسته‌بندی را جست‌وجو کن..." aria-label="جست‌وجوی کالا">
+      </label>
+      <div>
+        <button class="btn login" onclick="showMessage('ورود کاربران در نسخه بعدی اضافه می‌شود.')">ورود / ثبت‌نام</button>
+        <button class="btn btn-gold" onclick="showMessage('ثبت کالا پس از راه‌اندازی حساب کاربری فعال می‌شود.')">＋ ثبت کالا</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-box">
+        <div class="eyebrow">بازار خرید و فروش آنلاین</div>
+        <h1>چیزی که دنبالش هستی،<br><span class="gold">شاید همین‌جا باشد.</span></h1>
+        <p>کالاهای نو و دست‌دوم را پیدا کن، فروشندگان را ببین و برای خرید بهتر مقایسه کن.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#products">دیدن کالاها ←</a>
+          <button class="btn" onclick="showMessage('فرم ثبت آگهی در نسخه بعدی اضافه می‌شود.')">＋ فروش کالا</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="categories">
+      <div class="section-head">
+        <div><h2>دسته‌بندی‌ها</h2><p>از اینجا شروع کن</p></div>
+        <a class="gold" href="#products">دیدن کالاها ←</a>
+      </div>
+      <div class="categories">
+        <a class="category" href="#products" data-category="موبایل و دیجیتال"><span class="emoji">📱</span><strong>موبایل و دیجیتال</strong><small>گوشی و لوازم</small></a>
+        <a class="category" href="#products" data-category="خانه و آشپزخانه"><span class="emoji">🛋️</span><strong>خانه و آشپزخانه</strong><small>لوازم و دکور</small></a>
+        <a class="category" href="#products" data-category="پوشاک"><span class="emoji">👕</span><strong>پوشاک</strong><small>لباس و کفش</small></a>
+        <a class="category" href="#products" data-category="خودرو"><span class="emoji">🚗</span><strong>خودرو</strong><small>قطعات و لوازم</small></a>
+        <a class="category" href="#products" data-category="کشاورزی و ابزار"><span class="emoji">🌱</span><strong>کشاورزی و ابزار</strong><small>ابزار و تجهیزات</small></a>
+        <a class="category" href="#products" data-category="خوراکی و محلی"><span class="emoji">🧺</span><strong>خوراکی و محلی</strong><small>محصولات محلی</small></a>
+      </div>
+    </section>
+
+    <section class="container" id="products">
+      <div class="section-head">
+        <div><h2>کالاهای پیشنهادی</h2><p>کالاهای نمونه برای نمایش طراحی</p></div>
+        <span class="gold" id="resultCount">۴ کالا</span>
+      </div>
+      <div class="filters">
+        <button class="filter active" data-filter="همه">همه</button>
+        <button class="filter" data-filter="نو">نو</button>
+        <button class="filter" data-filter="دست‌دوم">دست‌دوم</button>
+      </div>
+
+      <div class="products">
+        <article class="product" data-condition="نو" data-title="هدفون بی سیم مشکی" data-category="موبایل و دیجیتال">
+          <div class="product-art">🎧</div>
+          <div class="product-info">
+            <span class="product-tag">نو</span>
+            <h3>هدفون بی‌سیم مشکی</h3>
+            <div class="product-meta"><span>📍 تهران</span><span>فروشگاه نمونه</span></div>
+            <div class="price">۱٬۲۵۰٬۰۰۰ تومان</div>
+            <div class="product-bottom"><span class="muted">قیمت نمونه</span><button class="mini-btn" onclick="showMessage('این کالا نمونه است و هنوز قابل خرید نیست.')">جزئیات</button></div>
+          </div>
+        </article>
+        <article class="product" data-condition="دست‌دوم" data-title="دوچرخه شهری" data-category="ورزش و سرگرمی">
+          <div class="product-art">🚲</div>
+          <div class="product-info">
+            <span class="product-tag">دست‌دوم</span>
+            <h3>دوچرخه شهری سالم</h3>
+            <div class="product-meta"><span>📍 شیراز</span><span>فروشنده نمونه</span></div>
+            <div class="price">۳٬۸۰۰٬۰۰۰ تومان</div>
+            <div class="product-bottom"><span class="muted">قیمت نمونه</span><button class="mini-btn" onclick="showMessage('این کالا نمونه است و هنوز قابل خرید نیست.')">جزئیات</button></div>
+          </div>
+        </article>
+        <article class="product" data-condition="نو" data-title="چراغ رومیزی طلایی" data-category="خانه و آشپزخانه">
+          <div class="product-art">💡</div>
+          <div class="product-info">
+            <span class="product-tag">نو</span>
+            <h3>چراغ رومیزی مینیمال</h3>
+            <div class="product-meta"><span>📍 اصفهان</span><span>فروشگاه نمونه</span></div>
+            <div class="price">۸۹۰٬۰۰۰ تومان</div>
+            <div class="product-bottom"><span class="muted">قیمت نمونه</span><button class="mini-btn" onclick="showMessage('این کالا نمونه است و هنوز قابل خرید نیست.')">جزئیات</button></div>
+          </div>
+        </article>
+        <article class="product" data-condition="نو" data-title="گلدان سرامیکی دست ساز" data-category="خانه و آشپزخانه">
+          <div class="product-art">🏺</div>
+          <div class="product-info">
+            <span class="product-tag">نو</span>
+            <h3>گلدان سرامیکی دست‌ساز</h3>
+            <div class="product-meta"><span>📍 بندر گناوه</span><span>فروشنده نمونه</span></div>
+            <div class="price">۴۵۰٬۰۰۰ تومان</div>
+            <div class="product-bottom"><span class="muted">قیمت نمونه</span><button class="mini-btn" onclick="showMessage('این کالا نمونه است و هنوز قابل خرید نیست.')">جزئیات</button></div>
+          </div>
+        </article>
+      </div>
+      <p id="noResults" class="muted" style="display:none;text-align:center;padding:25px">کالایی با این عبارت پیدا نشد.</p>
+    </section>
+
+    <section class="container">
+      <div class="seller-banner">
+        <div>
+          <h2>می‌خواهی فروشندهٔ بازارینو باشی؟</h2>
+          <p>در نسخهٔ کامل می‌توانی فروشگاه بسازی و کالاهایت را مدیریت کنی.</p>
+        </div>
+        <button class="btn btn-gold" onclick="showMessage('پنل فروشنده در نسخه بعدی اضافه می‌شود.')">شروع فروش ←</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><a class="brand" href="#"><span class="brand-mark">ب</span><span>بازار<span class="gold">ینو</span></span></a><p>بازارینو؛ بازاری برای آشنایی با کالاها و فروشندگان ایرانی.</p></div>
+        <div><h3>راهنمای خرید</h3><div class="footer-links"><a href="#categories">دسته‌بندی کالاها</a><a href="#products">کالاهای پیشنهادی</a></div></div>
+        <div><h3>فروش در بازارینو</h3><div class="footer-links"><a href="#" onclick="showMessage('ثبت‌نام فروشنده در نسخه بعدی اضافه می‌شود.');return false">ثبت‌نام فروشنده</a><a href="#" onclick="showMessage('پشتیبانی در نسخه بعدی اضافه می‌شود.');return false">تماس با ما</a></div></div>
+      </div>
+      <div class="copyright">© بازارینو — نسخهٔ نمایشی اولیه. کالاها و قیمت‌ها نمونه‌اند و خرید واقعی فعال نیست.</div>
+    </div>
+  </footer>
+
+  <nav class="mobile-nav">
+    <a href="#"><b>⌂</b>خانه</a>
+    <a href="#categories"><b>▦</b>دسته‌ها</a>
+    <a href="#products"><b>⌕</b>جست‌وجو</a>
+    <a href="#" onclick="showMessage('حساب کاربری در نسخه بعدی اضافه می‌شود.');return false"><b>♙</b>حساب من</a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const cards = [...document.querySelectorAll('.product')];
+    const filterButtons = [...document.querySelectorAll('.filter')];
+    let activeCondition = 'همه';
+
+    function normalize(text) {
+      return text.toLowerCase().replaceAll('ي', 'ی').replaceAll('ك', 'ک').trim();
+    }
+
+    function renderProducts() {
+      const query = normalize(searchInput.value);
+      let shown = 0;
+
+      cards.forEach(card => {
+        const matchesText = normalize(card.dataset.title + ' ' + card.dataset.category).includes(query);
+        const matchesCondition = activeCondition === 'همه' || card.dataset.condition === activeCondition;
+        const visible = matchesText && matchesCondition;
+        card.style.display = visible ? '' : 'none';
+        if (visible) shown++;
+      });
+
+      document.getElementById('resultCount').textContent = shown + ' کالا';
+      document.getElementById('noResults').style.display = shown ? 'none' : 'block';
+    }
+
+    searchInput.addEventListener('input', renderProducts);
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        activeCondition = button.dataset.filter;
+        filterButtons.forEach(item => item.classList.toggle('active', item === button));
+        renderProducts();
+      });
+    });
+
+    let toastTimer;
+    function showMessage(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.style.display = 'none', 3500);
+    }
+  </script>
 </body>
 </html>
