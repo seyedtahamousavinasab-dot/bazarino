@@ -458,7 +458,42 @@
         if (visible) shown++;
       });
 
-      document.getElementById('resultCount').textContent = shown + ' کالا';
+     
+/* تم روشن بازارینو */
+body {
+  background: #F3F6F5 !important;
+  color: #26332F !important;
+}
+
+header, nav {
+  background: #FFFFFF !important;
+  color: #26332F !important;
+}
+
+section, article, .card, .product-card {
+  color: #26332F;
+}
+
+button, .btn, .primary-btn {
+  background: #087F68;
+  color: #FFFFFF;
+  border-color: #087F68;
+}
+
+a {
+  color: #087F68;
+}
+
+h1, h2, h3 {
+  color: #26332F;
+}
+
+input, select {
+  background: #FFFFFF;
+  color: #26332F;
+  border: 1px solid #D7E0DC;
+}
+ document.getElementById('resultCount').textContent = shown + ' کالا';
       document.getElementById('noResults').style.display = shown ? 'none' : 'block';
     }
 
