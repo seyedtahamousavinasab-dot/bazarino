@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بازارینو</title>
+<style>
+body{font-family:Tahoma;background:#f1f5f2;margin:0;color:#222}
+header{background:#087f5b;color:white;padding:22px;text-align:center}
+main{padding:16px;max-width:600px;margin:auto}
+input,button,select{width:100%;box-sizing:border-box;padding:13px;margin:6px 0;border-radius:9px;border:1px solid #ccc;font:inherit}
+button{background:#087f5b;color:white;border:0}
+article{background:white;margin:12px 0;padding:14px;border-radius:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>🛍️ بازارینو</h1>
+<p>بازار خرید و فروش کل ایران</p>
+</header>
+<main>
+<h3>ثبت آگهی رایگان</h3>
+<input id="name" placeholder="نام کالا">
+<input id="price" placeholder="قیمت به تومان">
+<input id="city" placeholder="نام شهر">
+<select id="cat">
+<option>موبایل</option>
+<option>خودرو</option>
+<option>خانه و لوازم</option>
+<option>پوشاک</option>
+<option>املاک</option>
+<option>سایر کالاها</option>
+</select>
+<button onclick="add()">ثبت آگهی</button>
+<h3>آگهی‌های جدید</h3>
+<div id="list"></div>
+</main>
+<script>
+function add(){
+let n=document.getElementById('name').value;
+let p=document.getElementById('price').value;
+let c=document.getElementById('city').value;
+let k=document.getElementById('cat').value;
+if(!n||!p||!c){alert('همه قسمت‌ها را پر کن');return}
+let a=document.createElement('article');
+let h=document.createElement('h3');h.textContent=n;
+let d=document.createElement('p');d.textContent='قیمت: '+p+' تومان';
+let s=document.createElement('p');s.textContent='شهر: '+c+' | '+k;
+a.append(h,d,s);
+document.getElementById('list').prepend(a);
+}
+</script>
+</body>
+</html>
