@@ -4,36 +4,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#087f68">
-<meta name="description" content="بازارینو؛ بازار آنلاین خرید و فروش کالاهای نو و دست دوم در سراسر ایران">
-<title>بازارینو | بازار آنلاین ایران</title>
+<meta name="theme-color" content="#111111">
+<meta name="description" content="بازارینو، بازار آنلاین خرید و فروش کالا در سراسر ایران">
+<title>بازارینو | بازار خرید و فروش ایران</title>
 
 <style>
 :root {
-  --green: #087f68;
-  --green-dark: #056653;
-  --gold: #d6a52b;
-  --bg: #f4f8f6;
+  --black: #111111;
+  --dark: #191919;
+  --red: #e52235;
   --white: #ffffff;
-  --text: #26332f;
-  --muted: #718078;
-  --border: #e2ebe6;
+  --gray: #a7a7a7;
+  --bg: #f5f5f5;
+  --border: #e6e6e6;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   font-family: Tahoma, Arial, sans-serif;
   background: var(--bg);
-  color: var(--text);
+  color: #222;
   line-height: 1.9;
 }
 
-button, input, select {
+button, input {
   font: inherit;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
 }
 
 button {
@@ -50,137 +57,175 @@ a {
   margin: auto;
 }
 
-/* سربرگ سایت */
+/* سربرگ */
 header {
-  background: var(--white);
-  border-bottom: 1px solid var(--border);
+  background: var(--black);
+  color: white;
+  border-bottom: 3px solid var(--red);
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 20;
 }
 
 .nav {
-  min-height: 76px;
+  min-height: 75px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 15px;
   flex-wrap: wrap;
   padding: 10px 0;
 }
 
 .logo {
-  font-size: 27px;
-  font-weight: bold;
-  color: var(--green);
+  font-size: 28px;
+  font-weight: 900;
+  color: white;
+  letter-spacing: -1px;
 }
 
 .logo span {
-  color: var(--gold);
+  color: var(--red);
 }
 
 .nav-links {
   display: flex;
-  gap: 20px;
-  color: #53645c;
-  font-size: 14px;
+  align-items: center;
+  gap: 22px;
+  font-size: 13px;
+  color: #dddddd;
 }
 
 .nav-links a:hover {
-  color: var(--green);
+  color: #ff4759;
 }
 
 .btn {
-  border: none;
+  border: 0;
   border-radius: 10px;
   padding: 10px 17px;
   font-weight: bold;
+  transition: .2s;
 }
 
-.btn-green {
-  background: var(--green);
+.btn-red {
+  background: var(--red);
   color: white;
 }
 
-.btn-green:hover {
-  background: var(--green-dark);
+.btn-red:hover {
+  background: #bd1023;
+  transform: translateY(-1px);
 }
 
-.btn-gold {
-  background: var(--gold);
-  color: #26332f;
+.btn-dark {
+  background: var(--black);
+  color: white;
+  border: 1px solid #444;
 }
 
-/* بخش معرفی */
+/* بنر اصلی */
 .hero {
-  margin-top: 26px;
-  padding: 38px 30px;
-  border-radius: 22px;
-  background: linear-gradient(120deg, #e0f3eb, #ffffff);
-  border: 1px solid #d5e9df;
+  margin-top: 25px;
+  padding: 35px;
+  border-radius: 20px;
+  background: var(--black);
+  color: white;
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  align-items: center;
+  grid-template-columns: 1.4fr 1fr;
   gap: 25px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  background: #e5223522;
+  border-radius: 50%;
+  left: -65px;
+  top: -90px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
 }
 
 .hero h1 {
-  font-size: clamp(25px, 4vw, 38px);
-  line-height: 1.7;
-  margin: 0 0 10px;
+  font-size: clamp(26px, 4vw, 39px);
+  line-height: 1.8;
+  margin: 0 0 12px;
 }
 
 .hero h1 span {
-  color: var(--green);
+  color: #ff3449;
 }
 
 .hero p {
-  color: #63736b;
-  margin: 0 0 20px;
+  color: #d1d1d1;
+  font-size: 14px;
+  margin-bottom: 22px;
 }
 
 .hero-art {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 25px;
-  text-align: center;
-  font-size: 65px;
+  position: relative;
+  z-index: 1;
+  min-height: 200px;
+  background: linear-gradient(135deg, #2c2c2c, #171717);
+  border: 1px solid #393939;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
 }
 
-.hero-art div {
-  font-size: 15px;
-  font-weight: bold;
-  color: var(--green);
+.hero-art .bag {
+  font-size: 82px;
+}
+
+.hero-art strong {
+  font-size: 17px;
+}
+
+.hero-art small {
+  color: #ff6574;
 }
 
 /* جستجو */
 .search-box {
   display: flex;
-  gap: 10px;
-  margin: 22px 0 28px;
-  padding: 10px;
+  gap: 9px;
+  margin: 22px 0 30px;
   background: white;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  padding: 8px;
+  border-radius: 13px;
+  box-shadow: 0 4px 15px #00000005;
 }
 
 .search-box input {
   flex: 1;
   min-width: 0;
-  border: none;
-  outline: none;
   padding: 9px;
+  border: 0;
+  outline: 0;
   background: transparent;
 }
 
-/* عنوان بخش ها */
+/* عنوان بخش */
 .section-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin: 30px 0 15px;
+  flex-wrap: wrap;
+  margin: 30px 0 16px;
 }
 
 .section-head h2 {
@@ -188,91 +233,118 @@ header {
   margin: 0;
 }
 
-.section-head p {
-  color: var(--muted);
-  margin: 0;
-  font-size: 13px;
+.section-head h2::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 22px;
+  background: var(--red);
+  border-radius: 5px;
+  vertical-align: middle;
+  margin-left: 9px;
 }
 
-/* دسته بندی ها */
+.section-head p {
+  margin: 0;
+  font-size: 12px;
+  color: #888;
+}
+
+/* دسته بندی */
 .categories {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 12px;
 }
 
 .category {
   background: white;
   border: 1px solid var(--border);
-  border-radius: 15px;
-  padding: 15px 7px;
+  border-radius: 14px;
   text-align: center;
+  padding: 15px 5px;
   cursor: pointer;
   transition: .2s;
 }
 
 .category:hover,
 .category.active {
-  border-color: var(--green);
-  background: #e8f6ef;
-  transform: translateY(-2px);
+  border-color: var(--red);
+  background: #fff0f1;
+  transform: translateY(-3px);
 }
 
 .category .emoji {
-  font-size: 29px;
+  font-size: 31px;
+  margin-bottom: 5px;
 }
 
 .category div:last-child {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: bold;
 }
 
-/* فهرست کالاها */
+/* فیلتر */
 .filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 7px;
 }
 
 .filter {
   background: white;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 7px 12px;
-  color: var(--text);
+  color: #444;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 6px 12px;
 }
 
 .filter.active {
-  background: var(--green);
+  background: var(--red);
+  border-color: var(--red);
   color: white;
-  border-color: var(--green);
 }
 
+/* کالاها */
 .products {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
 }
 
 .product {
   background: white;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 15px;
   overflow: hidden;
   transition: .2s;
 }
 
 .product:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px #183d2c10;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px #0000000c;
 }
 
 .product-image {
-  min-height: 140px;
-  display: grid;
-  place-items: center;
-  background: #edf5f0;
-  font-size: 56px;
+  min-height: 155px;
+  background: #eeeeee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  position: relative;
+}
+
+.product-image::after {
+  content: "بازارینو";
+  position: absolute;
+  bottom: 7px;
+  right: 9px;
+  font-size: 10px;
+  color: #777;
+  background: #ffffffd9;
+  padding: 1px 7px;
+  border-radius: 5px;
 }
 
 .product-info {
@@ -280,7 +352,7 @@ header {
 }
 
 .product-info h3 {
-  font-size: 15px;
+  font-size: 14px;
   margin: 0 0 8px;
 }
 
@@ -288,108 +360,133 @@ header {
   display: flex;
   justify-content: space-between;
   gap: 5px;
-  color: var(--muted);
+  color: #888;
   font-size: 11px;
 }
 
+.tag {
+  color: #c91d30;
+  background: #fff0f1;
+  border-radius: 5px;
+  padding: 1px 7px;
+}
+
 .price {
-  color: var(--green);
-  font-size: 16px;
+  font-size: 15px;
+  color: var(--red);
   font-weight: bold;
   margin: 10px 0;
 }
 
-.tag {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: #fff3d4;
-  color: #8a6413;
-  font-size: 11px;
-}
-
 .product-info .btn {
   width: 100%;
-  margin-top: 8px;
+  font-size: 12px;
 }
 
-/* فروشنده شو */
+/* بخش فروشندگان */
 .seller {
   margin: 35px 0;
-  padding: 25px;
-  background: var(--green);
-  color: white;
-  border-radius: 18px;
+  padding: 27px;
+  border-radius: 17px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-right: 5px solid var(--red);
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 20px;
+  justify-content: space-between;
+  gap: 15px;
   flex-wrap: wrap;
 }
 
 .seller h2 {
+  font-size: 21px;
   margin: 0 0 5px;
 }
 
 .seller p {
+  font-size: 13px;
+  color: #777;
   margin: 0;
-  color: #e0f2eb;
 }
 
 /* پاورقی */
 footer {
-  background: white;
-  border-top: 1px solid var(--border);
   margin-top: 35px;
-  padding: 25px 0;
+  background: var(--black);
+  color: white;
+  padding: 28px 0;
+  border-top: 3px solid var(--red);
 }
 
 .footer-content {
   display: flex;
   justify-content: space-between;
-  gap: 15px;
+  gap: 18px;
   flex-wrap: wrap;
-  color: var(--muted);
-  font-size: 13px;
 }
 
-/* پنجره پیام */
+.footer-content p {
+  font-size: 12px;
+  color: #aaa;
+  margin: 5px 0;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  font-size: 12px;
+  color: #ddd;
+}
+
+.footer-links a:hover {
+  color: #ff4759;
+}
+
+/* پیام */
 #toast {
+  display: none;
   position: fixed;
   bottom: 20px;
   right: 50%;
   transform: translateX(50%);
-  background: #26332f;
-  color: white;
-  padding: 12px 18px;
-  border-radius: 12px;
-  display: none;
-  z-index: 30;
+  z-index: 50;
   max-width: 90%;
+  background: #191919;
+  border: 1px solid #e52235;
+  color: white;
+  border-radius: 10px;
+  padding: 12px 18px;
   text-align: center;
+  font-size: 13px;
 }
 
-/* نمایش در موبایل */
+/* موبایل */
 @media (max-width: 800px) {
   .nav-links {
     order: 3;
     width: 100%;
     justify-content: center;
-    gap: 15px;
+    gap: 17px;
     flex-wrap: wrap;
   }
 
   .hero {
     grid-template-columns: 1fr;
-    padding: 25px 18px;
+    padding: 25px 20px;
   }
 
   .hero-art {
-    display: none;
+    min-height: 145px;
+  }
+
+  .hero-art .bag {
+    font-size: 55px;
   }
 
   .categories {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
   }
 
   .products {
@@ -398,7 +495,7 @@ footer {
   }
 
   .product-image {
-    min-height: 110px;
+    min-height: 115px;
     font-size: 45px;
   }
 
@@ -411,22 +508,34 @@ footer {
   }
 
   .price {
-    font-size: 14px;
+    font-size: 13px;
   }
 
-  .search-box .btn {
-    padding: 8px 11px;
+  .section-head h2 {
+    font-size: 18px;
+  }
+
+  .seller {
+    padding: 20px;
   }
 }
 
 @media (max-width: 380px) {
   .nav .btn {
     padding: 8px 10px;
-    font-size: 12px;
+    font-size: 11px;
   }
 
   .logo {
-    font-size: 23px;
+    font-size: 24px;
+  }
+
+  .hero {
+    padding: 20px 15px;
+  }
+
+  .search-box .btn {
+    padding: 8px 11px;
   }
 }
 </style>
@@ -440,11 +549,11 @@ footer {
 
     <nav class="nav-links">
       <a href="#categories">دسته‌بندی‌ها</a>
-      <a href="#products">آگهی‌ها</a>
-      <a href="#seller">فروشنده شو</a>
+      <a href="#products">کالاها</a>
+      <a href="#seller">فروشندگان</a>
     </nav>
 
-    <button class="btn btn-green" onclick="showMessage('بخش ورود کاربران در نسخه بعدی فعال می‌شود.')">
+    <button class="btn btn-red" onclick="showMessage('ورود و ثبت‌نام واقعی هنوز فعال نشده است.')">
       ورود / ثبت‌نام
     </button>
   </div>
@@ -453,35 +562,36 @@ footer {
 <main class="container">
 
   <section class="hero">
-    <div>
-      <h1>خرید و فروش آسان در <span>بازارینو</span></h1>
+    <div class="hero-content">
+      <h1>بازار خرید و فروش ایران،<br><span>بازارینو!</span></h1>
       <p>
-        بازار آنلاین ایران؛ کالاهای نو و دست‌دوم، محصولات محلی
-        و اجناس فروشندگان را در یک جا پیدا کن.
+        از کالای دیجیتال تا محصولات محلی؛
+        کالاهای مورد نظرت را پیدا کن و با فروشندگان آشنا شو.
       </p>
-      <button class="btn btn-green" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+      <button class="btn btn-red" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
         مشاهده کالاها
       </button>
-      <button class="btn btn-gold" onclick="showMessage('ثبت آگهی در نسخه بعدی فعال می‌شود.')">
+      <button class="btn btn-dark" onclick="showMessage('ثبت کالای واقعی در مرحله بعد اضافه می‌شود.')">
         + ثبت آگهی
       </button>
     </div>
 
     <div class="hero-art">
-      🛍️
-      <div>بازار تو، انتخاب تو</div>
+      <div class="bag">🛍️</div>
+      <strong>انتخاب هوشمندانه، خرید آسان</strong>
+      <small>بازارینو؛ یک بازار برای همه</small>
     </div>
   </section>
 
   <form class="search-box" id="searchForm">
-    <input id="searchInput" type="search" placeholder="دنبال چه کالایی می‌گردی؟">
-    <button class="btn btn-green" type="submit">جستجو</button>
+    <input id="searchInput" type="search" placeholder="نام کالا را جستجو کن...">
+    <button class="btn btn-red" type="submit">جستجو</button>
   </form>
 
   <section id="categories">
     <div class="section-head">
       <h2>دسته‌بندی کالاها</h2>
-      <p>کالای مورد نظرت را پیدا کن</p>
+      <p>دسته مورد نظرت را انتخاب کن</p>
     </div>
 
     <div class="categories">
@@ -489,22 +599,27 @@ footer {
         <div class="emoji">📱</div>
         <div>موبایل و دیجیتال</div>
       </div>
+
       <div class="category" data-category="خانه">
         <div class="emoji">🏠</div>
         <div>خانه و آشپزخانه</div>
       </div>
+
       <div class="category" data-category="پوشاک">
         <div class="emoji">👕</div>
         <div>پوشاک</div>
       </div>
+
       <div class="category" data-category="خودرو">
         <div class="emoji">🚗</div>
         <div>خودرو</div>
       </div>
+
       <div class="category" data-category="کشاورزی">
         <div class="emoji">🌱</div>
         <div>کشاورزی و ابزار</div>
       </div>
+
       <div class="category" data-category="محلی">
         <div class="emoji">🍯</div>
         <div>محصولات محلی</div>
@@ -530,7 +645,7 @@ footer {
           <h3>هدفون بی‌سیم</h3>
           <div class="product-meta"><span>📍 تهران</span><span class="tag">نو</span></div>
           <div class="price">۸۵۰٬۰۰۰ تومان</div>
-          <button class="btn btn-green" onclick="showMessage('این کالا نمونه است؛ اطلاعات فروشنده هنوز فعال نیست.')">مشاهده کالا</button>
+          <button class="btn btn-red" onclick="showMessage('این محصول نمونه نمایشی است؛ هنوز فروشنده واقعی ندارد.')">مشاهده کالا</button>
         </div>
       </article>
 
@@ -540,7 +655,7 @@ footer {
           <h3>میز چوبی</h3>
           <div class="product-meta"><span>📍 شیراز</span><span class="tag">دست‌دوم</span></div>
           <div class="price">۱٬۲۰۰٬۰۰۰ تومان</div>
-          <button class="btn btn-green" onclick="showMessage('این کالا نمونه است؛ اطلاعات فروشنده هنوز فعال نیست.')">مشاهده کالا</button>
+          <button class="btn btn-red" onclick="showMessage('این محصول نمونه نمایشی است؛ هنوز فروشنده واقعی ندارد.')">مشاهده کالا</button>
         </div>
       </article>
 
@@ -550,7 +665,7 @@ footer {
           <h3>ابزار کشاورزی</h3>
           <div class="product-meta"><span>📍 بوشهر</span><span class="tag">نو</span></div>
           <div class="price">۴۵۰٬۰۰۰ تومان</div>
-          <button class="btn btn-green" onclick="showMessage('این کالا نمونه است؛ اطلاعات فروشنده هنوز فعال نیست.')">مشاهده کالا</button>
+          <button class="btn btn-red" onclick="showMessage('این محصول نمونه نمایشی است؛ هنوز فروشنده واقعی ندارد.')">مشاهده کالا</button>
         </div>
       </article>
 
@@ -560,23 +675,23 @@ footer {
           <h3>عسل طبیعی</h3>
           <div class="product-meta"><span>📍 گناوه</span><span class="tag">نو</span></div>
           <div class="price">۳۸۰٬۰۰۰ تومان</div>
-          <button class="btn btn-green" onclick="showMessage('این کالا نمونه است؛ اطلاعات فروشنده هنوز فعال نیست.')">مشاهده کالا</button>
+          <button class="btn btn-red" onclick="showMessage('این محصول نمونه نمایشی است؛ هنوز فروشنده واقعی ندارد.')">مشاهده کالا</button>
         </div>
       </article>
 
     </div>
 
-    <p id="noResults" style="display:none;text-align:center;color:#718078;padding:20px">
-      کالایی با این مشخصات پیدا نشد.
+    <p id="noResults" style="display:none;text-align:center;color:#777;padding:20px">
+      کالایی پیدا نشد.
     </p>
   </section>
 
   <section class="seller" id="seller">
     <div>
-      <h2>فروشنده هستی؟ در بازارینو شروع کن!</h2>
+      <h2>فروشنده هستی؟ بازارینو منتظر توست!</h2>
       <p>محصولاتت را معرفی کن و مشتری‌های بیشتری پیدا کن.</p>
     </div>
-    <button class="btn btn-gold" onclick="showMessage('امکان ثبت واقعی کالا در نسخه بعدی اضافه می‌شود.')">
+    <button class="btn btn-red" onclick="showMessage('ثبت‌نام فروشنده در نسخه بعدی اضافه می‌شود.')">
       شروع فروش
     </button>
   </section>
@@ -587,10 +702,16 @@ footer {
   <div class="container footer-content">
     <div>
       <a class="logo" href="#">بازار<span>ینو</span></a>
-      <div>بازار آنلاین خرید و فروش در ایران</div>
+      <p>بازار آنلاین خرید و فروش در سراسر ایران</p>
     </div>
-    <div>درباره ما | قوانین | تماس با ما</div>
-    <div>© بازارینو</div>
+
+    <div class="footer-links">
+      <a href="#categories">دسته‌بندی‌ها</a>
+      <a href="#products">کالاها</a>
+      <a href="#seller">فروشندگان</a>
+    </div>
+
+    <p>© بازارینو</p>
   </div>
 </footer>
 
@@ -686,4 +807,4 @@ document.querySelectorAll('.category').forEach(function(category) {
 
 </body>
 </html>
-
+ 
