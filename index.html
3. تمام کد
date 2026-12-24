@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>گنجینه اعمال ام‌داوود</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#f5f0e5;font-family:Tahoma,Arial,sans-serif;line-height:2}
+header{text-align:center;padding:26px 15px;background:#211c12;border-bottom:1px solid #80662e}
+.logo{font-size:38px;color:#edcf82}
+h1{font-size:24px;color:#edcf82;margin:0}
+header p{font-size:12px;color:#c5bca8;margin:5px 0}
+main{max-width:850px;margin:auto;padding:16px}
+.hero,.panel,.card{background:#1b1b19;border:1px solid #403a2b;border-radius:15px;margin-bottom:13px}
+.hero{padding:20px;background:linear-gradient(135deg,#302719,#191919)}
+h2{font-size:19px;color:#edcf82;margin:0 0 10px}
+p{margin:7px 0}
+.hero p,.muted{color:#c6c0b3;font-size:13px}
+.search{width:100%;padding:14px;border:1px solid #57482b;border-radius:12px;background:#191919;color:white;margin:10px 0 15px;font-size:15px}
+.nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:20px}
+button{font-family:inherit;cursor:pointer}
+.nav button,.btn{border:1px solid #49402e;border-radius:10px;padding:10px 5px;background:#22211d;color:#f3d996;font-size:12px}
+.nav button.active,.nav button:hover,.btn:hover{background:#4b3b20}
+.page{display:none}
+.page.active{display:block}
+.card{overflow:hidden}
+.cardhead{display:flex;align-items:center;gap:10px;padding:12px;cursor:pointer}
+.num{background:#40341e;color:#f5d992;width:38px;height:38px;display:grid;place-items:center;border-radius:10px;flex-shrink:0}
+.cardtitle{font-size:14px;color:#f5d992;font-weight:bold}
+.sub{font-size:11px;color:#b9b3a5}
+.arrow{margin-right:auto;color:#f5d992}
+.cardbody{display:none;padding:12px;border-top:1px solid #403a2b;font-size:13px}
+.card.open .cardbody{display:block}
+.tag{color:#f5d992;font-weight:bold}
+.tip{padding:10px;background:#27251f;border-right:3px solid #d5b568;border-radius:7px;margin:10px 0}
+.btn{margin-top:8px;padding:7px 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tile{padding:15px 8px;text-align:center;background:#201e19;border:1px solid #55462a;border-radius:12px;color:#f3d996;cursor:pointer;font-size:13px}
+.tile span{display:block;font-size:24px}
+textarea{width:100%;min-height:150px;padding:12px;border:1px solid #57482b;border-radius:10px;background:#141414;color:white;font:14px Tahoma;line-height:2}
+footer{text-align:center;padding:20px;color:#a8a08f;font-size:11px}
+@media(min-width:600px){.nav{grid-template-columns:repeat(6,1fr)}main{padding:25px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">۞</div>
+<h1>گنجینه اعمال ام‌داوود</h1>
+<p>قرآن • دعا • تفسیر • اخلاق • خودسازی</p>
+</header>
+
+<main>
+<section class="hero">
+<h2>به گنجینه معنوی خوش آمدید</h2>
+<p>سوره‌ها را بشناسید، نکات طلایی را بخوانید و درس‌های قرآنی را در زندگی به کار ببندید.</p>
+<div class="tip">این مجموعه برای مطالعه و آموزش است. متن کامل دعاها و ترتیب دقیق اعمال باید با یک نسخه معتبر تطبیق داده شود.</div>
+</section>
+
+<input id="search" class="search" placeholder="🔍 جست‌وجو در مطالب..." autocomplete="off">
+
+<nav class="nav" id="nav">
+<button class="active" data-page="home">🏠 خانه</button>
+<button data-page="acts">📿 اعمال</button>
+<button data-page="surahs">📖 سوره‌ها</button>
+<button data-page="ethics">🌱 اخلاق</button>
+<button data-page="dua">🤲 دعاها</button>
+<button data-page="notes">📝 یادداشت</button>
+</nav>
+
+<section id="home" class="page active">
+<h2>دسته‌بندی مطالب</h2>
+<div class="grid" id="tiles"></div>
+<h2 style="margin-top:22px">شروع مطالعه</h2>
+<div id="homeList"></div>
+</section>
+
+<section id="acts" class="page">
+<h2>بخش‌های اعمال ام‌داوود</h2>
+<p class="muted">این فهرست، دسته‌بندی آموزشی است و جایگزین متن کامل اعمال نیست.</p>
+<div id="actsList"></div>
+</section>
+
+<section id="surahs" class="page">
+<h2>سوره‌ها و نکات تفسیری</h2>
+<p class="muted">موضوع، پیام اخلاقی و کاربرد تربیتی هر سوره را باز کنید.</p>
+<div id="surahsList"></div>
+</section>
+
+<section id="ethics" class="page">
+<h2>درس‌های اخلاقی و تربیتی</h2>
+<div id="ethicsList"></div>
+</section>
+
+<section id="dua" class="page">
+<h2>دعا و نیایش</h2>
+<div id="duaList"></div>
+</section>
+
+<section id="notes" class="page">
+<h2>یادداشت‌های من</h2>
+<p class="muted">یادداشت‌ها در همین مرورگر ذخیره می‌شوند؛ پاک کردن اطلاعات مرورگر ممکن است آن‌ها را حذف کند.</p>
+<textarea id="notesText" placeholder="نکته‌ها، برداشت‌ها و دعاهای دلخواه خود را اینجا بنویسید..."></textarea>
+<br>
+<button class="btn" id="saveNotes">ذخیره یادداشت</button>
+<button class="btn" id="copyNotes">کپی متن</button>
+<p id="status" class="muted"></p>
+</section>
+
+<footer>گنجینه اعمال ام‌داوود | ایمان، اخلاق، آگاهی و خودسازی</footer>
+</main>
+
+<script>
+"use strict";
+
+const surahs = [
+["حمد","ستایش خدا، رحمت و هدایت","شکرگزاری و درخواست راه راست","هر روز برای انتخاب راه درست از خدا کمک بخواه."],
+["اخلاص","یگانگی و بی‌همتایی خداوند","اخلاص در نیت و بندگی","کار نیک را برای رضای خدا انجام بده."],
+["آیه‌الکرسی","علم و قدرت فراگیر خداوند","توکل و فروتنی","در سختی‌ها به یاد خدا باش."],
+["انعام","توحید و نشانه‌های آفرینش","اندیشه و پرهیز از باورهای باطل","با آگاهی تصمیم بگیر و نعمت‌ها را قدر بدان."],
+["اسراء","اخلاق و مسئولیت اجتماعی","احترام به والدین و رعایت عدالت","به عهد خود وفادار باش و از اسراف دوری کن."],
+["کهف","آزمون ایمان، مال، علم و قدرت","صبر و تواضع","فریب ظاهر دنیا را نخور."],
+["لقمان","حکمت و تربیت فرزند","شکرگزاری و احترام به والدین","فرزندان را با محبت و گفتار حکیمانه تربیت کن."],
+["یس","نشانه‌های خدا و رستاخیز","پذیرش حق و مسئولیت اعمال","از فرصت زندگی برای نیکی استفاده کن."],
+["صافات","توحید و سرگذشت پیامبران","اخلاص و استقامت","از پیامبران درس ایمان و صبر بگیر."],
+["فصلت (حم سجده)","قرآن و نشانه‌های الهی","پایداری در ایمان","بدی را تا جای ممکن با نیکی پاسخ بده."],
+["شوری (حم عسق)","وحی و مشورت","عدالت و گذشت","در تصمیم‌های مهم مشورت کن."],
+["دخان","هشدارهای الهی و سرانجام انسان","توبه و دوری از غفلت","فرصت اصلاح را از دست نده."],
+["فتح","پیروزی و وفاداری","امید و صبر","در مسیر درست تلاش کن و توکل داشته باش."],
+["واقعه","قیامت و سرانجام انسان‌ها","پاسخ‌گویی در برابر اعمال","برای آخرت با کار نیک آماده شو."],
+["ملک","فرمانروایی خدا و آزمون زندگی","مسئولیت‌پذیری","کارها را درست و نیکو انجام بده."],
+["قلم (ن)","اخلاق و سرانجام تکبر","صبر و دوری از عیب‌جویی","درباره دیگران عجولانه قضاوت نکن."],
+["انشقاق","قیامت و بازگشت به سوی خدا","محاسبه نفس","هر روز رفتار خود را بررسی کن."],
+["شمس","پاکی نفس و رستگاری","خودسازی","عادت‌های نادرست را شناسایی و اصلاح کن."],
+["لیل","تفاوت راه‌های انسان‌ها","بخشش و تقوا","در حد توان به دیگران کمک کن."],
+["ضحی","امید و رحمت خداوند","مهربانی با یتیم و نیازمند","در سختی‌ها ناامید نشو."],
+["شرح","آسانی پس از سختی","امید و پشتکار","پس از هر دشواری، برای ادامه راه تلاش کن."],
+["تین","آفرینش انسان و ارزش ایمان","عمل صالح","ارزش انسان با ایمان و کردار نیک همراه است."],
+["علق","آغاز وحی و ارزش دانش","علم‌آموزی و فروتنی","دانش بیاموز و در برابر حق متکبر نباش."],
+["قدر","شب قدر و نزول قرآن","عبادت و توجه معنوی","از فرصت عبادت برای اصلاح خود بهره ببر."],
+["بینه","دلیل روشن و بندگی خالصانه","اخلاص و عمل صالح","ایمان را در رفتار نیک نشان بده."],
+["زلزال","حسابرسی اعمال","مسئولیت‌پذیری","هیچ کار نیکی را کوچک نشمار."],
+["عادیات","ناسپاسی و دلبستگی به دنیا","شکرگزاری","نعمت‌ها را فراموش نکن."],
+["قارعه","روز حساب و سنجش اعمال","آمادگی برای آخرت","به نتیجه رفتارهای خود توجه کن."],
+["تکاثر","رقابت در مال و مقام","پرهیز از غفلت","دنیا را هدف نهایی زندگی قرار نده."],
+["عصر","ایمان و نجات انسان","حق‌گویی و صبر","ایمان را با عمل صالح همراه کن."],
+["همزه","عیب‌جویی و مال‌اندوزی","دوری از تحقیر دیگران","کسی را به خاطر عیب یا دارایی‌اش تحقیر نکن."],
+["فیل","حفاظت الهی از کعبه","شناخت قدرت خدا","قدرت ظاهری را همه‌چیز ندان."],
+["قریش","نعمت امنیت و روزی","شکرگزاری","قدر امنیت و روزی را بدان."],
+["ماعون","عبادت و کمک به نیازمندان","مهربانی و مسئولیت اجتماعی","به نیازمندان توجه کن."],
+["کوثر","خیر فراوان و شکرگزاری","عبادت و سپاس","نعمت‌ها را با عمل نیک پاسخ بده."],
+["کافرون","توحید و مرزبندی اعتقادی","پایداری بر باور درست","در اصول اعتقادی آگاه و استوار باش."],
+["نصر","پیروزی و یاری خداوند","شکر و استغفار","هنگام موفقیت فروتن و شکرگزار باش."],
+["مسد","سرانجام دشمنی و تکبر","پرهیز از کینه","دشمنی و غرور را در خود پرورش نده."],
+["فلق","پناه بردن به خدا از شرارت‌ها","پناه‌جویی به خدا","در نگرانی‌ها از خدا یاری بخواه."],
+["ناس","پناه بردن از وسوسه‌ها","مراقبت از دل و فکر","افکار نادرست را بشناس و از آن‌ها پیروی نکن."]
+];
+
+const acts = [
+["آشنایی با اعمال","معرفی جایگاه اعمال ام‌داوود و منابع معتبر آن."],
+["آمادگی معنوی","نیت، توجه قلبی و آماده شدن برای عبادت."],
+["نماز","جزئیات تعداد رکعت‌ها و قرائت‌ها باید از متن معتبر بررسی شود."],
+["تلاوت قرآن","ترتیب سوره‌ها و تعداد تکرارها را با نسخه معتبر تطبیق بده."],
+["دعای ام‌داوود","متن کامل عربی، ترجمه و شرح دعا باید از منبع معتبر درج شود."],
+["پایان اعمال","شکرگزاری، توبه و تصمیم عملی برای اصلاح رفتار."]
+];
+
+const ethics = [
+["پاکی نیت","کار نیک را برای رضای خدا انجام بده، نه برای نمایش."],
+["احترام به والدین","با ادب و مهربانی رفتار کن و در حق خانواده کوتاهی نکن."],
+["حقوق مردم","صادق باش و حق دیگران را رعایت کن."],
+["کمک به نیازمندان","تا حد توان در رفع نیاز دیگران مشارکت کن."],
+["کنترل خشم","پیش از پاسخ دادن مکث کن و سنجیده رفتار کن."],
+["دوری از غیبت","از عیب‌جویی و سخن آسیب‌زننده دوری کن."],
+["شکرگزاری","نعمت‌های کوچک و بزرگ را قدر بدان."],
+["صبر و امید","در دشواری‌ها ناامید نشو و برای بهبود تلاش کن."],
+["تواضع","موفقیت را دلیل برتری بر دیگران ندان."],
+["محاسبه نفس","هر روز رفتار خود را بررسی و خطاها را اصلاح کن."]
+];
+
+const duas = [
+["متن اصلی دعای ام‌داوود","متن کامل باید از نسخه معتبر دعا وارد شود."],
+["استغفار و توبه","از خطا پشیمان شو، جبران کن و برای تکرار نکردن آن برنامه داشته باش."],
+["دعا برای دیگران","برای خیر و سلامت خانواده، دوستان و نیازمندان دعا کن."],
+["شکرگزاری","سپاس خود را با رفتار نیک نشان بده."],
+["نیایش شخصی","خواسته‌ها و نگرانی‌هایت را با توجه قلبی با خدا در میان بگذار."]
+];
+
+const categories = [
+["📿","ترتیب اعمال","acts"],
+["📖","سوره‌ها و تفسیر","surahs"],
+["🌱","اخلاق و تربیت","ethics"],
+["🤲","دعا و نیایش","dua"],
+["📝","یادداشت‌ها","notes"]
+];
+
+const $ = id => document.getElementById(id);
+let currentPage = "home";
+
+function makeCard(title,subtitle,body,index){
+ const article = document.createElement("article");
+ article.className = "card";
+ article.dataset.search = (title+" "+subtitle+" "+body).toLowerCase();
+
+ const head = document.createElement("div");
+ head.className = "cardhead";
+
+ const num = document.createElement("div");
+ num.className = "num";
+ num.textContent = index;
+
+ const info = document.createElement("div");
+ info.style.minWidth = "0";
+
+ const name = document.createElement("div");
+ name.className = "cardtitle";
+ name.textContent = title;
+
+ const sub = document.createElement("div");
+ sub.className = "sub";
+ sub.textContent = subtitle;
+
+ info.append(name,sub);
+
+ const arrow = document.createElement("span");
+ arrow.className = "arrow";
+ arrow.textContent = "⌄";
+
+ head.append(num,info,arrow);
+
+ const content = document.createElement("div");
+ content.className = "cardbody";
+ content.textContent = body;
+
+ const copy = document.createElement("button");
+ copy.className = "btn";
+ copy.textContent = "کپی این مطلب";
+ copy.addEventListener("click", e => {
+ e.stopPropagation();
+ copyText(title+"\n"+subtitle+"\n"+body);
+ });
+
+ content.appendChild(document.createElement("br"));
+ content.appendChild(copy);
+
+ head.addEventListener("click",()=>article.classList.toggle("open"));
+ article.append(head,content);
+ return article;
+}
+
+function fillList(id,data,type){
+ const target = $(id);
+ target.replaceChildren();
+
+ data.forEach((item,i)=>{
+ let title,subtitle,body;
+
+ if(type==="surah"){
+ title="سوره "+item[0];
+ subtitle=item[1];
+ body="موضوع: "+item[1]+"\n\nنکته اخلاقی: "+item[2]+"\n\nپیام تربیتی: "+item[3];
+ }else if(type==="act"){
+ title=item[0];subtitle="بخش اعمال ام‌داوود";body=item[1];
+ }else if(type==="ethics"){
+ title=item[0];subtitle="درس اخلاقی و تربیتی";body=item[1];
+ }else{
+ title=item[0];subtitle="دعا و نیایش";body=item[1];
+ }
+
+ target.appendChild(makeCard(title,subtitle,body,i+1));
+ });
+}
+
+function render(){
+ fillList("actsList",acts,"act");
+ fillList("surahsList",surahs,"surah");
+ fillList("ethicsList",ethics,"ethics");
+ fillList("duaList",duas,"dua");
+
+ const tiles=$("tiles");
+ tiles.replaceChildren();
+
+ categories.forEach(c=>{
+ const tile=document.createElement("button");
+ tile.className="tile";
+ const icon=document.createElement("span");
+ icon.textContent=c[0];
+ const label=document.createElement("span");
+ label.textContent=c[1];
+ tile.append(icon,label);
+ tile.addEventListener("click",()=>showPage(c[2]));
+ tiles.appendChild(tile);
+ });
+
+ const homeList=$("homeList");
+ homeList.replaceChildren();
+ [
+ ["شروع از اعمال","ترتیب و بخش‌های آموزشی اعمال ام‌داوود."],
+ ["مطالعه سوره‌ها","موضوعات تفسیری و پیام‌های اخلاقی سوره‌ها."],
+ ["خودسازی","درس‌های عملی برای زندگی روزمره."]
+ ].forEach((item,i)=>homeList.appendChild(makeCard(item[0],"پیشنهاد مطالعه",item[1],i+1)));
+
+ $("total");
+ filterCards();
+}
+
+function showPage(id){
+ currentPage=id;
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ $("search").value="";
+ filterCards();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function filterCards(){
+ const q=$("search").value.trim().toLowerCase();
+ const section=$(currentPage);
+ if(!section)return;
+ section.querySelectorAll(".card").forEach(card=>{
+ const match=card.dataset.search.includes(q);
+ card.style.display=match?"":"none";
+ if(q && match)card.classList.add("open");
+ });
+ document.querySelectorAll(".tile").forEach(tile=>{
+ tile.style.display=(!q || tile.textContent.toLowerCase().includes(q))?"":"none";
+ });
+}
+
+async function copyText(text){
+ try{
+ if(navigator.clipboard && window.isSecureContext){
+ await navigator.clipboard.writeText(text);
+ }else{
+ const box=document.createElement("textarea");
+ box.value=text;
+ box.style.position="fixed";
+ box.style.opacity="0";
+ document.body.appendChild(box);
+ box.select();
+ const ok=document.execCommand("copy");
+ box.remove();
+ if(!ok)throw new Error("copy failed");
+ }
+ alert("متن کپی شد.");
+ }catch(e){
+ prompt("متن را انتخاب و کپی کنید:",text);
+ }
+}
+
+$("nav").addEventListener("click",e=>{
+ const button=e.target.closest("button[data-page]");
+ if(button)showPage(button.dataset.page);
+});
+
+$("search").addEventListener("input",filterCards);
+
+$("saveNotes").addEventListener("click",()=>{
+ try{
+ localStorage.setItem("am_dawood_notes_v2",$("notesText").value);
+ $("status").textContent="یادداشت ذخیره شد.";
+ }catch(e){
+ $("status").textContent="ذخیره در این مرورگر در دسترس نیست.";
+ }
+});
+
+$("copyNotes").addEventListener("click",()=>copyText($("notesText").value));
+
+try{
+ $("notesText").value=localStorage.getItem("am_dawood_notes_v2")||"";
+}catch(e){}
+
+render();
+</script>
+</body>
+</html>
