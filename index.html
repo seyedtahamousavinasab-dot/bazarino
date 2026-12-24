@@ -4,425 +4,291 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>بازارینو | بازار خرید و فروش</title>
-<meta name="description" content="بازارینو؛ بازار آنلاین خرید و فروش کالا و محصولات">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta name="theme-color" content="#10100f">
+<title>گنجینه اعمال ام‌داوود</title>
 <style>
-:root{--red:#ed2337;--black:#151515;--dark:#202020;--white:#fff;--bg:#f5f5f7;--muted:#777}
+:root{
+ --bg:#10100f;--panel:#1b1b19;--gold:#d8b568;
+ --gold2:#f5dfa1;--text:#f7f3e9;--muted:#b7b2a5;
+ --line:#39352a;--green:#253d31;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:#222}
-button,input,textarea,select{font-family:inherit}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Tahoma,Arial,sans-serif;line-height:2}
+button,input{font:inherit}
 button{cursor:pointer}
-a{text-decoration:none;color:inherit}
-header{background:var(--black);color:white;position:sticky;top:0;z-index:10;box-shadow:0 3px 15px #0002}
-.top{max-width:1200px;margin:auto;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{font-size:27px;font-weight:bold;color:white}
-.logo span{color:var(--red)}
-.actions{display:flex;gap:8px;align-items:center}
-.btn{border:0;border-radius:9px;padding:11px 15px;font-weight:bold}
-.red{background:var(--red);color:white}
-.light{background:white;color:#222}
-.outline{border:1px solid #ddd;background:white;color:#333}
-.hero{background:linear-gradient(125deg,#181818,#363636);color:white;padding:36px 16px}
-.hero-inner{max-width:1100px;margin:auto}
-.hero h1{font-size:clamp(25px,5vw,40px);margin:0 0 12px}
-.hero p{color:#ddd;line-height:2;margin:0 0 20px}
-.search{display:flex;gap:8px;max-width:750px}
-.search input{flex:1;min-width:0;padding:15px;border:0;border-radius:9px;font-size:15px}
-.wrap{max-width:1200px;margin:auto;padding:20px 15px}
-.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
-.section-title h2{font-size:21px;margin:0}
-.categories{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.cat{background:white;border-radius:13px;padding:16px 5px;text-align:center;border:1px solid #eee;cursor:pointer;transition:.2s}
-.cat:hover,.cat.active{border-color:var(--red);transform:translateY(-2px)}
-.cat .emoji{font-size:29px;display:block;margin-bottom:9px}
-.cat b{font-size:13px}
-.filters{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
-.filters input,.filters select{padding:11px;border:1px solid #ddd;border-radius:9px;background:white;min-width:0}
-.filters input{flex:1;min-width:140px}
-.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.card{background:white;border:1px solid #eee;border-radius:13px;overflow:hidden;min-width:0}
-.product-img{height:170px;background:#eee;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#999;font-size:44px}
-.product-img img{width:100%;height:100%;object-fit:cover}
-.product-body{padding:13px}
-.product-body h3{font-size:15px;line-height:1.8;margin:0 0 8px;overflow-wrap:anywhere}
-.desc{font-size:12px;color:#777;line-height:1.9;min-height:20px;overflow-wrap:anywhere}
-.price{font-weight:bold;color:var(--red);font-size:16px;margin:12px 0}
-.meta{font-size:11px;color:#888;display:flex;justify-content:space-between;gap:5px}
-.tag{display:inline-block;background:#fff0f1;color:#d51c30;border-radius:5px;padding:5px 7px;font-size:11px;margin-bottom:8px}
-.empty{grid-column:1/-1;text-align:center;background:white;border-radius:12px;padding:35px;color:#777;line-height:2}
-.notice{padding:12px;border-radius:9px;margin:10px 0;line-height:1.9;font-size:13px;display:none}
-.notice.show{display:block}
-.notice.error{background:#ffe9e9;color:#9e1625}
-.notice.success{background:#e5f8e9;color:#166534}
-.panel{background:white;border:1px solid #eee;border-radius:13px;padding:18px;margin:20px 0}
-.panel h2{font-size:19px;margin-top:0}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.field{display:flex;flex-direction:column;gap:7px}
-.field label{font-size:13px;font-weight:bold}
-.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;background:white}
-.field textarea{min-height:90px;resize:vertical}
-.full{grid-column:1/-1}
-.small{font-size:12px;color:#777;line-height:1.9}
-footer{background:#171717;color:#ddd;margin-top:30px;padding:28px 15px;text-align:center;line-height:2}
-footer strong{color:var(--red)}
-[hidden]{display:none!important}
-@media(max-width:850px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.categories{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:550px){.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-img{height:135px}.product-body{padding:10px}.top{padding:12px}.logo{font-size:23px}.btn{padding:10px;font-size:12px}.hero{padding:27px 14px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.categories{gap:8px}.cat{padding:12px 3px}.cat b{font-size:11px}.wrap{padding:17px 10px}}
+header{padding:27px 18px 22px;text-align:center;
+background:linear-gradient(145deg,#282319,#10100f 75%);
+border-bottom:1px solid var(--line)}
+.logo{font-size:36px;color:var(--gold2)}
+header h1{font-size:25px;margin:4px 0;color:var(--gold2)}
+header p{font-size:13px;color:var(--muted);margin:0}
+.container{max-width:950px;margin:auto;padding:17px}
+.hero{padding:22px;border:1px solid #6d5931;border-radius:20px;
+background:linear-gradient(135deg,#282319,#171714);margin-bottom:20px}
+.hero h2{color:var(--gold2);margin:0 0 8px;font-size:21px}
+.hero p{font-size:14px;color:#ded6c4;margin:0}
+.badge{display:inline-block;background:#40351e;color:var(--gold2);
+border-radius:20px;padding:3px 12px;font-size:12px;margin-bottom:8px}
+.search{width:100%;padding:13px 15px;border-radius:12px;
+border:1px solid var(--line);background:#191917;color:white;
+outline:none;margin:0 0 14px}
+.search:focus{border-color:var(--gold)}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.nav button{background:var(--panel);color:var(--text);
+border:1px solid var(--line);border-radius:11px;padding:10px 4px;font-size:13px}
+.nav button.active,.nav button:hover{background:#40351e;color:var(--gold2);border-color:var(--gold)}
+.section-title{font-size:19px;color:var(--gold2);margin:22px 0 12px}
+.card{background:var(--panel);border:1px solid var(--line);
+border-radius:15px;margin-bottom:11px;overflow:hidden}
+.card-head{display:flex;align-items:center;gap:12px;padding:13px;
+cursor:pointer}
+.number{width:39px;height:39px;flex-shrink:0;border-radius:12px;
+background:#40351e;color:var(--gold2);display:grid;place-items:center}
+.card-head h3{font-size:15px;margin:0;color:var(--gold2)}
+.card-head small{display:block;color:var(--muted);font-size:11px}
+.arrow{margin-right:auto;color:var(--gold);font-size:20px}
+.card-body{display:none;padding:0 15px 16px;border-top:1px solid var(--line)}
+.card.open .card-body{display:block}
+.card.open .arrow{transform:rotate(180deg)}
+.card-body p{font-size:14px;margin:12px 0;color:#e5dfd1}
+.label{color:var(--gold2);font-weight:bold}
+.note{background:#25241f;padding:12px;border-right:3px solid var(--gold);
+border-radius:8px;font-size:13px;margin:12px 0}
+.list{padding-right:20px;font-size:14px}
+.list li{margin:5px 0}
+.small-btn{border:1px solid var(--line);background:#29271f;color:var(--gold2);
+border-radius:8px;padding:7px 12px;font-size:12px;margin:4px 0}
+.small-btn:hover{border-color:var(--gold)}
+.page{display:none}
+.page.active{display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}
+.stat{background:#1b1b19;border:1px solid var(--line);padding:12px 5px;
+border-radius:12px;text-align:center;font-size:12px;color:var(--muted)}
+.stat strong{display:block;color:var(--gold2);font-size:19px}
+footer{text-align:center;color:var(--muted);font-size:12px;
+padding:25px 10px;border-top:1px solid var(--line);margin-top:30px}
+.empty{text-align:center;color:var(--muted);padding:20px}
+.textbox{width:100%;min-height:120px;background:#141412;color:white;
+border:1px solid var(--line);border-radius:10px;padding:12px;line-height:2}
+@media(min-width:650px){.nav{grid-template-columns:repeat(6,1fr)}
+.hero{padding:30px}.container{padding:24px}}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="top">
-    <a class="logo" href="#" aria-label="بازارینو">بازار<span>ینو</span></a>
-    <div class="actions">
-      <button class="btn light" onclick="scrollToSection('account')">ورود / ثبت‌نام</button>
-      <button class="btn red" onclick="scrollToSection('new-listing')">＋ ثبت آگهی</button>
-    </div>
-  </div>
+<div class="logo">۞</div>
+<h1>گنجینه اعمال ام‌داوود</h1>
+<p>دانشنامه دعا، قرآن، تفسیر و خودسازی معنوی</p>
 </header>
 
-<section class="hero">
-  <div class="hero-inner">
-    <h1>هر چیزی، یک بازارینو فاصله دارد!</h1>
-    <p>خرید و فروش آسان؛ از فروشگاه‌های معتبر تا آگهی‌های مردم سراسر ایران.</p>
-    <div class="search">
-      <input id="searchInput" type="search" placeholder="نام محصول یا کالا را جست‌وجو کن...">
-      <button class="btn red" onclick="renderProducts()">جست‌وجو</button>
-    </div>
-  </div>
+<main class="container">
+<div class="hero">
+<span class="badge">کتابخانه معنوی</span>
+<h2>به گنجینه اعمال ام‌داوود خوش آمدید</h2>
+<p>مطالب را بخش‌بندی‌شده مطالعه کنید؛ از آشنایی با اعمال تا نکات تفسیری، اخلاقی و تربیتی سوره‌ها.</p>
+<div class="stats">
+<div class="stat"><strong id="total">۰</strong>موضوع و مطلب</div>
+<div class="stat"><strong>۳</strong>محور آموزشی</div>
+<div class="stat"><strong>۱</strong>کتابخانه یکپارچه</div>
+</div>
+</div>
+
+<input class="search" id="search" placeholder="🔍 جست‌وجو در نام سوره، دعا یا نکته..." oninput="render()">
+
+<nav class="nav">
+<button class="active" onclick="showPage('home',this)">🏠 خانه</button>
+<button onclick="showPage('acts',this)">📿 ترتیب اعمال</button>
+<button onclick="showPage('surahs',this)">📖 سوره‌ها</button>
+<button onclick="showPage('ethics',this)">🌱 اخلاق و تربیت</button>
+<button onclick="showPage('dua',this)">🤲 دعا و ذکر</button>
+<button onclick="showPage('notes',this)">📝 یادداشت‌ها</button>
+</nav>
+
+<section id="home" class="page active">
+<h2 class="section-title">دسته‌بندی کتابخانه</h2>
+<div id="homeCards"></div>
+<div class="note">راهنما: روی هر کارت بزنید تا توضیحات آن باز شود. برای یافتن مطلب مشخص، از جست‌وجوی بالای صفحه استفاده کنید.</div>
 </section>
 
-<main class="wrap">
-  <section>
-    <div class="section-title"><h2>دسته‌بندی کالاها</h2></div>
-    <div class="categories" id="categories">
-      <div class="cat active" data-category="همه" onclick="chooseCategory('همه',this)"><span class="emoji">🛍️</span><b>همه کالاها</b></div>
-      <div class="cat" data-category="موبایل و دیجیتال" onclick="chooseCategory('موبایل و دیجیتال',this)"><span class="emoji">📱</span><b>موبایل و دیجیتال</b></div>
-      <div class="cat" data-category="خانه و آشپزخانه" onclick="chooseCategory('خانه و آشپزخانه',this)"><span class="emoji">🏠</span><b>خانه و آشپزخانه</b></div>
-      <div class="cat" data-category="مد و پوشاک" onclick="chooseCategory('مد و پوشاک',this)"><span class="emoji">👕</span><b>مد و پوشاک</b></div>
-      <div class="cat" data-category="زیبایی و سلامت" onclick="chooseCategory('زیبایی و سلامت',this)"><span class="emoji">🧴</span><b>زیبایی و سلامت</b></div>
-      <div class="cat" data-category="سوپرمارکت و مواد غذایی" onclick="chooseCategory('سوپرمارکت و مواد غذایی',this)"><span class="emoji">🥫</span><b>مواد غذایی</b></div>
-      <div class="cat" data-category="ابزار و صنعت" onclick="chooseCategory('ابزار و صنعت',this)"><span class="emoji">🛠️</span><b>ابزار و صنعت</b></div>
-      <div class="cat" data-category="ورزش و سفر" onclick="chooseCategory('ورزش و سفر',this)"><span class="emoji">⚽</span><b>ورزش و سفر</b></div>
-      <div class="cat" data-category="کتاب و لوازم تحریر" onclick="chooseCategory('کتاب و لوازم تحریر',this)"><span class="emoji">📚</span><b>کتاب و تحریر</b></div>
-      <div class="cat" data-category="اسباب‌بازی" onclick="chooseCategory('اسباب‌بازی',this)"><span class="emoji">🧸</span><b>اسباب‌بازی</b></div>
-      <div class="cat" data-category="خودرو و لوازم" onclick="chooseCategory('خودرو و لوازم',this)"><span class="emoji">🚗</span><b>خودرو و لوازم</b></div>
-      <div class="cat" data-category="سایر" onclick="chooseCategory('سایر',this)"><span class="emoji">📦</span><b>سایر کالاها</b></div>
-    </div>
-  </section>
+<section id="acts" class="page">
+<h2 class="section-title">ترتیب و بخش‌های اعمال ام‌داوود</h2>
+<p style="font-size:13px;color:var(--muted)">این بخش، چارچوب دسته‌بندی است. ترتیب دقیق، تعداد رکعت‌ها، اذکار و متن دعا باید با نسخه معتبر اعمال ام‌داوود تطبیق داده شود.</p>
+<div id="actCards"></div>
+</section>
 
-  <section style="margin-top:30px">
-    <div class="section-title">
-      <h2>جدیدترین آگهی‌ها</h2>
-      <span class="small" id="resultCount"></span>
-    </div>
-    <div class="filters">
-      <input id="cityFilter" placeholder="فیلتر شهر، مثلاً گناوه">
-      <select id="sortFilter" aria-label="مرتب‌سازی">
-        <option value="new">جدیدترین</option>
-        <option value="cheap">ارزان‌ترین</option>
-        <option value="expensive">گران‌ترین</option>
-      </select>
-      <button class="btn outline" onclick="resetFilters()">پاک‌کردن فیلترها</button>
-    </div>
-    <div id="message" class="notice"></div>
-    <div class="products" id="products">
-      <div class="empty">در حال دریافت آگهی‌ها...</div>
-    </div>
-  </section>
+<section id="surahs" class="page">
+<h2 class="section-title">سوره‌ها و نکات تفسیری</h2>
+<div id="surahCards"></div>
+</section>
 
-  <section class="panel" id="account">
-    <h2>ورود یا ساخت حساب کاربری</h2>
-    <p class="small">برای ثبت آگهی باید حساب کاربری داشته باشی. از ایمیل معتبر استفاده کن.</p>
-    <div id="accountMessage" class="notice"></div>
-    <form id="authForm">
-      <div class="form-grid">
-        <div class="field full">
-          <label for="email">ایمیل</label>
-          <input id="email" type="email" required autocomplete="email" placeholder="name@example.com">
-        </div>
-        <div class="field full">
-          <label for="password">رمز عبور</label>
-          <input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="حداقل ۶ نویسه">
-        </div>
-        <div class="full" style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn red" type="submit" id="loginButton">ورود</button>
-          <button class="btn outline" type="button" id="signupButton">ساخت حساب</button>
-          <button class="btn outline" type="button" id="logoutButton" hidden>خروج از حساب</button>
-        </div>
-      </div>
-    </form>
-    <p id="userStatus" class="small">وارد حساب نشده‌ای.</p>
-  </section>
+<section id="ethics" class="page">
+<h2 class="section-title">درس‌های اخلاقی و تربیتی</h2>
+<div id="ethicsCards"></div>
+</section>
 
-  <section class="panel" id="new-listing">
-    <h2>ثبت آگهی جدید</h2>
-    <p class="small">ابتدا وارد حساب کاربری شو. آگهی‌ها پس از ثبت در پایگاه داده ذخیره می‌شوند.</p>
-    <div id="listingMessage" class="notice"></div>
-    <form id="listingForm">
-      <div class="form-grid">
-        <div class="field">
-          <label for="title">عنوان کالا *</label>
-          <input id="title" maxlength="100" required placeholder="مثلاً گوشی سامسونگ">
-        </div>
-        <div class="field">
-          <label for="price">قیمت به تومان *</label>
-          <input id="price" type="number" min="0" step="1" required placeholder="مثلاً 5000000">
-        </div>
-        <div class="field">
-          <label for="category">دسته‌بندی *</label>
-          <select id="category" required>
-            <option value="">انتخاب دسته‌بندی</option>
-            <option>موبایل و دیجیتال</option>
-            <option>خانه و آشپزخانه</option>
-            <option>مد و پوشاک</option>
-            <option>زیبایی و سلامت</option>
-            <option>سوپرمارکت و مواد غذایی</option>
-            <option>ابزار و صنعت</option>
-            <option>ورزش و سفر</option>
-            <option>کتاب و لوازم تحریر</option>
-            <option>اسباب‌بازی</option>
-            <option>خودرو و لوازم</option>
-            <option>سایر</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="city">شهر</label>
-          <input id="city" maxlength="80" placeholder="مثلاً بندر گناوه">
-        </div>
-        <div class="field full">
-          <label for="imageUrl">آدرس عکس کالا (اختیاری)</label>
-          <input id="imageUrl" type="url" placeholder="https://example.com/image.jpg">
-          <span class="small">آدرس عکس باید مستقیم و قابل دسترسی باشد. بارگذاری مستقیم عکس فعلاً فعال نیست.</span>
-        </div>
-        <div class="field full">
-          <label for="description">توضیحات کالا</label>
-          <textarea id="description" maxlength="2000" placeholder="مشخصات و وضعیت کالا را توضیح بده..."></textarea>
-        </div>
-        <div class="full">
-          <button class="btn red" type="submit">ثبت آگهی</button>
-        </div>
-      </div>
-    </form>
-  </section>
-</main>
+<section id="dua" class="page">
+<h2 class="section-title">دعا، ذکر و نیایش</h2>
+<div id="duaCards"></div>
+</section>
+
+<section id="notes" class="page">
+<h2 class="section-title">یادداشت‌های شخصی</h2>
+<p style="font-size:13px;color:var(--muted)">می‌توانید یادداشت خود را بنویسید و در همین مرورگر ذخیره کنید.</p>
+<textarea id="myNotes" class="textbox" placeholder="یادداشت، برداشت تفسیری یا نکته‌ای که می‌خواهید به خاطر بسپارید..."></textarea>
+<br>
+<button class="small-btn" onclick="saveNotes()">ذخیره یادداشت</button>
+<button class="small-btn" onclick="copyNotes()">کپی یادداشت</button>
+<span id="saveStatus" style="font-size:12px;color:var(--gold2)"></span>
+</section>
 
 <footer>
-  <div class="logo">بازار<span>ینو</span></div>
-  <p>بازار آنلاین خرید و فروش کالا در سراسر ایران</p>
-  <p class="small">بازارینو در حال توسعه است؛ قبل از پرداخت یا ارسال کالا، اطلاعات فروشنده و محصول را بررسی کن.</p>
-  <p>© بازارینو</p>
+<p>گنجینه اعمال ام‌داوود</p>
+<p>هدف این مجموعه: فهم قرآن، اصلاح اخلاق و رشد معنوی</p>
+<p>برای استفاده از متن کامل اعمال، به نسخه معتبر دعا مراجعه کنید.</p>
 </footer>
+</main>
 
 <script>
-/* تنظیمات اتصال سوپابیس */
-const SUPABASE_URL = "https://xvjotsdanxvgcsxdizfd.supabase.co";
-const SUPABASE_KEY = "sb_publishable_0OTeOJ9Lq8c_BrGD1FUz6g_Rb29fq8N";
-
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-let allProducts = [];
-let selectedCategory = "همه";
-let currentUser = null;
-
-const demoProducts = [
-  {id:"demo1",title:"نمونه گوشی هوشمند",price:8500000,category:"موبایل و دیجیتال",city:"تهران",description:"نمونه نمایشی؛ آگهی واقعی نیست.",image_url:"",created_at:"2026-01-03"},
-  {id:"demo2",title:"نمونه وسایل خانه",price:1200000,category:"خانه و آشپزخانه",city:"گناوه",description:"نمونه نمایشی برای نمایش طراحی سایت.",image_url:"",created_at:"2026-01-02"},
-  {id:"demo3",title:"نمونه پوشاک",price:450000,category:"مد و پوشاک",city:"بوشهر",description:"برای دیدن ظاهر کارت محصولات.",image_url:"",created_at:"2026-01-01"}
+const surahs = [
+["حمد","ستایش خدا، رحمت و هدایت","شکرگزاری، توکل و درخواست راه راست","در تصمیم‌ها راه درست را انتخاب کن و از خدا کمک بخواه."],
+["اخلاص","توحید و یگانگی خداوند","اخلاص در نیت و دوری از شرک","کار نیک را برای رضای خدا انجام بده."],
+["انعام","توحید، نشانه‌های آفرینش و مسئولیت انسان","اندیشه، ایمان و پرهیز از باورهای باطل","با آگاهی تصمیم بگیر و نعمت‌ها را قدر بدان."],
+["اسراء","اخلاق، حقوق مردم و مسئولیت فردی","احترام به والدین، عدالت و دوری از اسراف","به عهد خود وفادار باش و حق دیگران را رعایت کن."],
+["کهف","آزمون ایمان، مال، علم و قدرت","تواضع، صبر و مراقبت از ایمان","فریب ظاهر دنیا را نخور."],
+["لقمان","حکمت، تربیت فرزند و شکرگزاری","احترام به والدین، نماز و فروتنی","تربیت با محبت و گفتار حکیمانه اثرگذار است."],
+["یس","نشانه‌های خدا، رسالت و رستاخیز","پذیرش حق و توجه به آخرت","در رفتار خود مسئولیت‌پذیر باش."],
+["صافات","توحید و سرگذشت پیامبران","اخلاص و استقامت در راه حق","از پیامبران درس ایمان و صبر بگیر."],
+["فصلت (حم سجده)","قرآن و نشانه‌های الهی","پایداری در ایمان و پاسخ نیک به بدی","در مسیر درست ثابت‌قدم باش."],
+["شوری (حم عسق)","وحی، مشورت و همبستگی","عدالت، گذشت و مشورت","پیش از تصمیم مهم، نظر افراد خردمند را بشنو."],
+["دخان","هشدارهای الهی و سرانجام انسان","توبه و دوری از غفلت","فرصت اصلاح را از دست نده."],
+["فتح","پیروزی، آرامش و وفاداری","امید، صبر و وفای به عهد","در مسیر حق، تلاش و توکل را همراه کن."],
+["واقعه","قیامت و سرانجام انسان‌ها","پاسخ‌گویی در برابر اعمال","برای آخرت با کار نیک آماده شو."],
+["ملک","فرمانروایی خدا و آزمون زندگی","مسئولیت‌پذیری و نیکو انجام دادن کارها","کیفیت کار مهم است، نه فقط مقدار آن."],
+["قلم (ن)","اخلاق پیامبر و سرنوشت تکبر","صبر، خوش‌اخلاقی و دوری از عیب‌جویی","درباره دیگران عجولانه قضاوت نکن."],
+["انشقاق","قیامت و بازگشت به سوی خدا","محاسبه نفس و رعایت حقوق دیگران","هر روز رفتار خود را بررسی کن."]
 ];
 
-function showMessage(id,text,type="success"){
-  const el=document.getElementById(id);
-  el.textContent=text;
-  el.className="notice show "+(type==="error"?"error":"success");
-}
-function hideMessage(id){
-  const el=document.getElementById(id);
-  el.textContent="";
-  el.className="notice";
-}
-function scrollToSection(id){
-  document.getElementById(id).scrollIntoView({behavior:"smooth",block:"start"});
-}
-function formatPrice(price){
-  const n=Number(price);
-  if(!Number.isFinite(n)) return "قیمت توافقی";
-  return n.toLocaleString("fa-IR")+" تومان";
-}
-function escapeHTML(value){
-  return String(value??"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
-}
-function chooseCategory(category,element){
-  selectedCategory=category;
-  document.querySelectorAll(".cat").forEach(el=>el.classList.remove("active"));
-  if(element) element.classList.add("active");
-  renderProducts();
-}
-function resetFilters(){
-  document.getElementById("searchInput").value="";
-  document.getElementById("cityFilter").value="";
-  document.getElementById("sortFilter").value="new";
-  chooseCategory("همه",document.querySelector('.cat[data-category="همه"]'));
-}
-function renderProducts(){
-  const query=document.getElementById("searchInput").value.trim().toLowerCase();
-  const city=document.getElementById("cityFilter").value.trim().toLowerCase();
-  const sort=document.getElementById("sortFilter").value;
-  let items=allProducts.filter(p=>{
-    const text=[p.title,p.description,p.category,p.city].join(" ").toLowerCase();
-    return (!query||text.includes(query)) &&
-      (!city||String(p.city||"").toLowerCase().includes(city)) &&
-      (selectedCategory==="همه"||p.category===selectedCategory);
-  });
-  if(sort==="cheap") items.sort((a,b)=>Number(a.price)-Number(b.price));
-  else if(sort==="expensive") items.sort((a,b)=>Number(b.price)-Number(a.price));
-  else items.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+const acts = [
+["آشنایی با اعمال ام‌داوود","معرفی","آشنایی با جایگاه این عمل عبادی و مراجعه به متن معتبر برای ترتیب دقیق آن."],
+["آمادگی و نیت","آمادگی معنوی","با توجه قلبی و نیت خالص آماده عبادت شو؛ جزئیات را مطابق منبع معتبر رعایت کن."],
+["نماز اعمال","نماز","تعداد رکعت‌ها، سوره‌های قرائت‌شده و کیفیت نماز را از نسخه معتبر اعمال بررسی کن."],
+["تلاوت قرآن","قرائت","متن سوره‌ها و ترتیب قرائت را با نسخه معتبر تطبیق بده."],
+["دعا و نیایش","دعا","متن کامل دعا، آداب و ترتیب آن باید از منبع معتبر وارد شود."],
+["پایان اعمال","جمع‌بندی","با شکرگزاری، توبه، دعا و تصمیم به اصلاح رفتار، پیام معنوی اعمال را در زندگی پیگیری کن."]
+];
 
-  document.getElementById("resultCount").textContent=items.length+" آگهی";
-  const container=document.getElementById("products");
-  if(!items.length){
-    container.innerHTML='<div class="empty">آگهی‌ای پیدا نشد.<br>می‌توانی فیلترها را پاک کنی یا آگهی جدید ثبت کنی.</div>';
-    return;
-  }
-  container.innerHTML=items.map(p=>{
-    const img=String(p.image_url||"");
-    const safeImage=/^https?:\/\/\S+$/i.test(img)?escapeHTML(img):"";
-    return `<article class="card">
-      <div class="product-img">${safeImage?`<img src="${safeImage}" alt="${escapeHTML(p.title)}" loading="lazy" onerror="this.remove()">`:"🛍️"}</div>
-      <div class="product-body">
-        <span class="tag">${escapeHTML(p.category||"سایر")}</span>
-        <h3>${escapeHTML(p.title)}</h3>
-        <div class="desc">${escapeHTML(p.description||"بدون توضیحات")}</div>
-        <div class="price">${formatPrice(p.price)}</div>
-        <div class="meta"><span>📍 ${escapeHTML(p.city||"شهر نامشخص")}</span><span>بازارینو</span></div>
-      </div>
-    </article>`;
-  }).join("");
-}
-async function loadProducts(){
-  const {data,error}=await db.from("listings")
-    .select("id,title,description,price,category,city,image_url,created_at")
-    .order("created_at",{ascending:false})
-    .limit(100);
-  if(error){
-    allProducts=demoProducts;
-    renderProducts();
-    showMessage("message","دریافت آگهی‌ها از پایگاه داده موفق نبود. آگهی‌های نمایشی نشان داده می‌شوند. اگر خطا ادامه داشت، تنظیمات جدول و دسترسی‌ها را بررسی کن.","error");
-    console.error("خطای دریافت آگهی‌ها:",error.message);
-    return;
-  }
-  hideMessage("message");
-  allProducts=data||[];
-  renderProducts();
-}
-function updateAccountUI(user){
-  currentUser=user;
-  document.getElementById("userStatus").textContent=user
-    ? "وارد شده‌ای: "+user.email
-    : "وارد حساب نشده‌ای.";
-  document.getElementById("logoutButton").hidden=!user;
-  document.getElementById("loginButton").hidden=!!user;
-  document.getElementById("signupButton").hidden=!!user;
-}
-async function signIn(){
-  hideMessage("accountMessage");
-  const email=document.getElementById("email").value.trim();
-  const password=document.getElementById("password").value;
-  const {data,error}=await db.auth.signInWithPassword({email,password});
-  if(error){
-    showMessage("accountMessage","ورود ناموفق بود: "+error.message,"error");
-    return;
-  }
-  updateAccountUI(data.user);
-  showMessage("accountMessage","با موفقیت وارد شدی.");
-}
-async function signUp(){
-  hideMessage("accountMessage");
-  const email=document.getElementById("email").value.trim();
-  const password=document.getElementById("password").value;
-  const {data,error}=await db.auth.signUp({email,password});
-  if(error){
-    showMessage("accountMessage","ساخت حساب ناموفق بود: "+error.message,"error");
-    return;
-  }
-  if(data.session){
-    updateAccountUI(data.user);
-    showMessage("accountMessage","حساب ساخته شد و وارد شدی.");
-  }else{
-    showMessage("accountMessage","درخواست ساخت حساب ثبت شد. اگر تأیید ایمیل فعال باشد، صندوق ایمیلت را بررسی کن.");
-  }
-}
-document.getElementById("authForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  await signIn();
-});
-document.getElementById("signupButton").addEventListener("click",async()=>{
-  if(document.getElementById("email").reportValidity() &&
-     document.getElementById("password").reportValidity()){
-    await signUp();
-  }
-});
-document.getElementById("logoutButton").addEventListener("click",async()=>{
-  const {error}=await db.auth.signOut();
-  if(error){showMessage("accountMessage",error.message,"error");return;}
-  updateAccountUI(null);
-  showMessage("accountMessage","از حساب خارج شدی.");
-});
-document.getElementById("listingForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  hideMessage("listingMessage");
-  if(!currentUser){
-    showMessage("listingMessage","برای ثبت آگهی ابتدا وارد حساب کاربری شو.","error");
-    scrollToSection("account");
-    return;
-  }
-  const title=document.getElementById("title").value.trim();
-  const price=Number(document.getElementById("price").value);
-  const category=document.getElementById("category").value;
-  const city=document.getElementById("city").value.trim();
-  const image_url=document.getElementById("imageUrl").value.trim();
-  const description=document.getElementById("description").value.trim();
+const ethics = [
+["پاکی نیت","کار نیک را برای رضای خدا انجام بده، نه برای نمایش و تعریف دیگران."],
+["احترام به والدین","با ادب و مهربانی رفتار کن و در حق خانواده کوتاهی نکن."],
+["رعایت حقوق مردم","در گفتار و معامله صادق باش؛ حق کسی را ضایع نکن."],
+["کمک به نیازمندان","تا حد توان در رفع نیاز دیگران مشارکت کن."],
+["کنترل خشم","پیش از پاسخ دادن مکث کن و از تصمیم‌گیری در اوج عصبانیت بپرهیز."],
+["دوری از غیبت","پیش از سخن گفتن درباره دیگران، به درستی و فایده حرفت فکر کن."],
+["شکرگزاری","نعمت‌های کوچک و بزرگ را ببین و قدر آن‌ها را بدان."],
+["صبر و امید","در دشواری‌ها ناامید نشو و برای بهبود شرایط تلاش کن."],
+["تواضع","موفقیت را دلیل برتری بر دیگران ندان."],
+["محاسبه نفس","هر شب کار خوب و خطایی را که باید اصلاح کنی مرور کن."]
+];
 
-  if(!title||!category||!Number.isFinite(price)||price<0){
-    showMessage("listingMessage","عنوان، دسته‌بندی و قیمت معتبر وارد کن.","error");
-    return;
-  }
-  if(image_url && !/^https?:\/\//i.test(image_url)){
-    showMessage("listingMessage","آدرس عکس باید با https:// یا http:// شروع شود.","error");
-    return;
-  }
-  const payload={
-    user_id:currentUser.id,title,price,category,city,image_url,description
-  };
-  const {error}=await db.from("listings").insert(payload);
-  if(error){
-    showMessage("listingMessage","ثبت آگهی ناموفق بود: "+error.message,"error");
-    console.error("خطای ثبت آگهی:",error.message);
-    return;
-  }
-  document.getElementById("listingForm").reset();
-  showMessage("listingMessage","آگهی با موفقیت ثبت شد.");
-  await loadProducts();
-  scrollToSection("products");
-});
-document.getElementById("searchInput").addEventListener("input",renderProducts);
-document.getElementById("cityFilter").addEventListener("input",renderProducts);
-document.getElementById("sortFilter").addEventListener("change",renderProducts);
+const dua = [
+["متن دعاهای اعمال","متن اصلی دعاها را باید از نسخه معتبر وارد کرد؛ این بخش جایگزین متن مأثور نیست."],
+["استغفار و توبه","از خطا پشیمان شو، جبران کن و برای تکرار نکردن آن برنامه داشته باش."],
+["دعا برای دیگران","برای خیر و سلامت خانواده، دوستان و نیازمندان دعا کن."],
+["شکرگزاری","نعمت‌ها را به یاد بیاور و سپاس خود را با رفتار نیک نشان بده."],
+["نیایش شخصی","خواسته‌ها و نگرانی‌هایت را با زبان خود و با توجه قلبی با خدا در میان بگذار."]
+];
 
-async function init(){
-  const {data}=await db.auth.getSession();
-  updateAccountUI(data.session?.user||null);
-  db.auth.onAuthStateChange((_event,session)=>{
-    updateAccountUI(session?.user||null);
-  });
-  await loadProducts();
+const categories = [
+["📿","ترتیب اعمال","acts","بخش‌های مربوط به آشنایی، نماز، تلاوت و دعا."],
+["📖","سوره‌ها و تفسیر","surahs","موضوع، پیام و نکات کلیدی سوره‌ها."],
+["🌱","اخلاق و تربیت","ethics","درس‌های عملی برای خانواده و زندگی روزانه."],
+["🤲","دعا و ذکر","dua","بخش دعا، استغفار و نیایش."],
+["📝","یادداشت‌ها","notes","یادداشت‌های شخصی و برداشت‌های شما."]
+];
+
+function faNum(n){return String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d])}
+
+function card(title,subtitle,body,index){
+ return `<article class="card" data-search="${(title+" "+subtitle+" "+body).toLowerCase()}">
+ <div class="card-head" onclick="this.parentElement.classList.toggle('open')">
+ <div class="number">${faNum(index)}</div>
+ <div><h3>${title}</h3><small>${subtitle}</small></div>
+ <span class="arrow">⌄</span>
+ </div><div class="card-body">${body}</div></article>`;
 }
-init();
+
+function render(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ document.getElementById("homeCards").innerHTML=categories.map((c,i)=>
+ card(c[1],c[0],`<p>${c[3]}</p><button class="small-btn" onclick="showPage('${c[2]}')">رفتن به این بخش ←</button>`,i+1)).join("");
+
+ document.getElementById("actCards").innerHTML=acts.map((a,i)=>
+ card(a[0],a[1],`<p>${a[2]}</p><div class="note">توجه: برای جزئیات دقیق عبادی، به متن معتبر اعمال مراجعه کنید.</div>`,i+1)).join("");
+
+ document.getElementById("surahCards").innerHTML=surahs.map((s,i)=>
+ card("سوره "+s[0],s[1],
+ `<p><span class="label">موضوع:</span> ${s[1]}</p>
+ <p><span class="label">نکته اخلاقی:</span> ${s[2]}</p>
+ <p><span class="label">پیام تربیتی:</span> ${s[3]}</p>
+ <button class="small-btn" onclick="copyText('${("سوره "+s[0]+": "+s[1]+"؛ نکته اخلاقی: "+s[2]+"؛ پیام تربیتی: "+s[3]).replace(/'/g,"\\'")}')">کپی خلاصه</button>`,i+1)).join("");
+
+ document.getElementById("ethicsCards").innerHTML=ethics.map((e,i)=>
+ card(e[0],"درس اخلاقی و تربیتی",`<p>${e[1]}</p>
+ <button class="small-btn" onclick="copyText('${(e[0]+": "+e[1]).replace(/'/g,"\\'")}')">کپی نکته</button>`,i+1)).join("");
+
+ document.getElementById("duaCards").innerHTML=dua.map((d,i)=>
+ card(d[0],"دعا و نیایش",`<p>${d[1]}</p>`,i+1)).join("");
+
+ document.getElementById("total").textContent=faNum(surahs.length+acts.length+ethics.length+dua.length);
+
+ if(q){
+ document.querySelectorAll(".card").forEach(el=>{
+ if(!el.dataset.search.includes(q))el.style.display="none";
+ else{el.style.display="";el.classList.add("open");}
+ });
+ }
+}
+
+function showPage(id,btn){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ document.getElementById("search").value="";
+ render();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function copyText(text){
+ if(navigator.clipboard && window.isSecureContext){
+ navigator.clipboard.writeText(text).then(()=>alert("متن کپی شد."));
+ }else{
+ const t=document.createElement("textarea");t.value=text;
+ document.body.appendChild(t);t.select();
+ document.execCommand("copy");t.remove();alert("متن کپی شد.");
+ }
+}
+
+function saveNotes(){
+ try{
+ localStorage.setItem("am_dawood_notes",document.getElementById("myNotes").value);
+ document.getElementById("saveStatus").textContent="ذخیره شد.";
+ }catch(e){
+ document.getElementById("saveStatus").textContent="ذخیره در این مرورگر در دسترس نیست.";
+ }
+}
+
+function copyNotes(){copyText(document.getElementById("myNotes").value)}
+
+try{
+ document.getElementById("myNotes").value=localStorage.getItem("am_dawood_notes")||"";
+}catch(e){}
+
+render();
 </script>
 </body>
 </html>
+
 
